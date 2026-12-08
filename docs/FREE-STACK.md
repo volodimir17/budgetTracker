@@ -134,8 +134,18 @@ A third, more hands-on option is **Cloudflare Workers + D1** (SQLite: 5 GB, 5 mi
 - SMS login or SMS notifications.
 - Upgrading any service to a paid plan.
 
+## Known problems we accept
+
+| Problem | Why it happens | What we do about it |
+|---|---|---|
+| **No real home screen or lock screen widget** | Widgets need a native app. Native iOS needs the paid Apple Developer account, so it breaks the $0 rule. | Get as close as we can: an icon that opens straight on "Add expense", Android long-press shortcuts, and an iPhone Shortcuts button on the home screen or Action Button. Revisit if a free way appears. |
+| **iPhone notifications are less reliable** | Apple only allows web push after "Add to Home Screen", and may drop subscriptions. | Show an install guide on iPhone, and keep an in-app activity feed so nothing is missed. |
+| **Supabase pauses after 7 idle days** | Free tier rule. | Daily keep-alive ping from GitHub Actions. |
+| **Free tiers can change or disappear** | We don't control the providers. | No credit card anywhere, own backups, and a swappable data layer (section 8). |
+
 ## Suggested next steps
 
+0. **Read this file first** before starting any new feature, and check that the feature can be built within the $0 rule.
 1. Create a free Supabase project and a free Cloudflare account (no card).
 2. Scaffold the PWA (React + Vite + TypeScript is a common, well-documented choice for learners).
 3. Design the database tables and Row Level Security rules for groups, subgroups and roles.
