@@ -1,0 +1,272 @@
+# User Requirements Specification (URS)
+
+**Project:** Budget Tracker (working name)
+**Owner:** Vladimir
+**Document status:** Draft v0.1
+**Last updated:** 2026-12-08
+
+---
+
+## 1. What this document is
+
+The URS describes **what the users need** from the app, in plain language. It does **not** describe *how* the app will do it. The "how" belongs in later documents:
+
+| Document | Answers the question | When |
+|---|---|---|
+| **URS** (this one) | What do users need, and why? | Now |
+| **FRS** (Functional Requirements Specification) | What exactly does the app do on each screen and action? | After the URS is agreed |
+| Architecture / tech stack decision | What languages, frameworks and services do we use? | After the FRS draft |
+| Diagrams (user flows, data model) | How do the features connect step by step? | After the stack is chosen |
+
+> **Why this order?** If you pick a language before you know your requirements, you may later find it can't do something you need (for example, home-screen widgets). Requirements first keeps the choice honest.
+
+### 1.1 How to read and extend this document
+
+- Every requirement has an **ID** like `URS-101`. The ID never changes, even if the text changes. Later documents (FRS, issues, pull requests) will refer to these IDs, so you can always trace a piece of code back to the need it serves.
+- IDs are grouped in **blocks of 100 per area** (e.g. all Quick Entry requirements are `URS-1xx`). This leaves room to add new requirements to an area without renumbering anything.
+- **Adding a requirement:** add a new row at the end of the right area with the next free number. Never reuse a deleted number; set its status to `Dropped` instead.
+- **Half-formed ideas** go in [Section 5: Ideas and open questions](#5-ideas-and-open-questions) first. Once you're sure about one, move it into a table and give it an ID.
+- Rows marked **Suggestion** were added by Claude as recommendations, not things you asked for. Keep, change or drop them.
+
+### 1.2 Priority (MoSCoW)
+
+| Priority | Meaning |
+|---|---|
+| **Must** | The first usable version (MVP) is pointless without it. |
+| **Should** | Important, but the MVP can ship without it. |
+| **Could** | Nice to have, if time allows. |
+| **Later** | Agreed idea, deliberately postponed. |
+
+### 1.3 Status
+
+| Status | Meaning |
+|---|---|
+| **Draft** | Written down, not yet reviewed. |
+| **Agreed** | Reviewed and accepted by Vladimir. |
+| **Changed** | Was agreed, then changed. Note why in the Notes column. |
+| **Dropped** | Decided against. Keep the row so the ID is not reused. |
+
+---
+
+## 2. Vision and goals
+
+**Vision:** A free budget tracker that makes adding an expense almost effortless and works for a whole family (and a business), not just one person.
+
+**Goals**
+
+1. Adding an expense should take a few seconds and should not require navigating through the app.
+2. A family can share one budget, with an admin who decides who sees and does what.
+3. Parents can use the app to teach children how to manage money.
+4. One person can be part of several groups (e.g. Family and Business) and keep them separate.
+5. The app is free to use, with no paid features.
+
+**Out of scope for now:** bank account syncing, investments, taxes and accounting, paying or transferring money inside the app.
+
+---
+
+## 3. Glossary
+
+Using the same words everywhere avoids confusion between you, your brother and the code.
+
+| Term | Meaning |
+|---|---|
+| **User** | A person with an account in the app. |
+| **Group** | A shared budget space, such as "Our Family" or "Brother's Business". A user can belong to several groups. |
+| **Admin** | A member of a group who manages it: invites members, sets permissions, creates subgroups. A group has at least one admin. |
+| **Member** | Any user who belongs to a group. |
+| **Subgroup** | A part of a group's budget with its own purpose, such as Child, Car or House. Some subgroup types have special features (e.g. the Child subgroup). |
+| **Category** | What money was spent on, such as Groceries, Fuel or Toys. Categories can be built-in or custom. |
+| **Expense** | One record of money spent: amount, date, category, subgroup and who added it. |
+| **Income** | One record of money received, such as salary or a child's allowance. |
+| **Allowance** | Money a parent gives a child, recorded as income for the child. |
+| **Permission** | A setting the admin assigns to a member that changes what they can see, do, or what others are told about. |
+| **Quick entry** | Adding an expense without fully opening the app (widget, shortcut, etc.). |
+
+---
+
+## 4. Requirements
+
+### 4.0 General and constraints (`URS-0xx`)
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-001 | The app must be free to use. No paid tiers, no paywalled features. | Must | Draft | Core constraint. |
+| URS-005 | **Zero cost to build, host and run.** Every tool, service, hosting plan and distribution channel used must be free, including deploying the app so other people (not just the family) can use it. | Must | Draft | Hard constraint from Vladimir: no budget at all. See note B below. |
+| URS-006 | The app must keep working within free-tier limits of the chosen services, and the design must avoid features that would force a paid plan (e.g. large file storage, SMS). | Must | Draft | **Suggestion.** E.g. receipt photos (URS-105) use storage quickly; SMS sign-in costs money, email sign-in is free. |
+| URS-002 | The app must work on the phones the family uses. | Must | Draft | Open question: Android, iPhone or both? |
+| URS-003 | The app should not show ads. | Should | Draft | **Suggestion.** Ads usually come with tracking, which clashes with child data (URS-9xx). |
+| URS-004 | The app should be usable in more than one language. | Could | Draft | **Suggestion.** Cheap to plan for now, expensive to add later. |
+
+> **Note B: the hidden costs of "free" (please read).** Building and hosting can be done for free, but **publishing to app stores is not**:
+> - **Apple App Store** needs an Apple Developer Program membership (about $99 per year). Without it, an iPhone app can only be installed on your own phone from a Mac, and it expires after 7 days.
+> - **Google Play** needs a one-time developer registration (about $25). Android apps can, however, be shared for free as an APK file or through F-Droid.
+> - A **Progressive Web App (PWA)** is a website that can be installed on the home screen of both Android and iPhone, and can be hosted for free. The trade-off: PWAs can't make real home-screen widgets, so quick entry (URS-101) would rely on a home-screen icon or app shortcut instead.
+> - Free hosting/database tiers have limits (storage, users, and some pause inactive projects). Fine for a family; might not be for many public users.
+>
+> So "completely free" and "widget on iPhone" pull against each other. This is the most important decision to make before choosing the tech stack (see open question 10 in Section 5, and the TODO). Prices and limits change, so we'll re-check them during the stack research.
+
+### 4.1 Quick expense entry (`URS-1xx`)
+
+Your feature (1): add an expense without opening and navigating the app.
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-101 | A user must be able to start adding an expense from the phone's home screen or lock-screen area without opening the full app. The phone may need to be unlocked. | Must | Draft | See note A below. |
+| URS-102 | In quick entry, the user must be able to enter an amount and pick a category in as few taps as possible (target: under 5 seconds). | Must | Draft | |
+| URS-103 | Quick entry should remember the last used or most used categories and show them first. | Should | Draft | |
+| URS-104 | Quick entry should let the user choose which group/subgroup the expense goes to, defaulting to the last one used. | Should | Draft | Important once a user is in several groups. |
+| URS-105 | The user should be able to add an optional note or photo of the receipt later, from inside the app. | Could | Draft | Keeps quick entry fast. |
+| URS-106 | Quick entry must work without internet and sync when the phone is back online. | Must | Draft | **Suggestion.** You often pay in shops with poor signal. |
+| URS-107 | The user should be able to set up preset buttons (e.g. "Coffee 3.50") for expenses they repeat often. | Could | Draft | **Suggestion.** Fastest possible entry. |
+
+> **Note A: what phones allow (to check during the stack research).** Home-screen widgets on both Android and iPhone are good at buttons but limited at typing text directly into them. The usual solutions are: a widget with category buttons that opens a small pop-up to type the amount; a long-press shortcut on the app icon; a Quick Settings tile (Android); or the Shortcuts app / Action button (iPhone). The exact "drag the amount" gesture you described may not be possible as-is, so we should prototype a few options. Widgets also usually need some **native code** (Kotlin for Android, Swift for iOS), even if the main app is built with a cross-platform framework. This is a big input to the language choice.
+
+### 4.2 Accounts and users (`URS-2xx`)
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-201 | A user must be able to create an account and sign in. | Must | Draft | |
+| URS-202 | A user's data must be available on a new phone after signing in. | Must | Draft | Implies data is stored on a server (cloud sync). |
+| URS-203 | A user should be able to use the app alone, without any group, for personal budgeting. | Should | Draft | Could simply be a private "Personal" group created automatically. |
+| URS-204 | A user must be able to delete their account and data. | Must | Draft | **Suggestion.** Required by privacy laws such as GDPR, and by app stores. |
+| URS-205 | A user should be able to export their data (e.g. CSV/Excel). | Should | Draft | **Suggestion.** Users trust a free app more if they can leave with their data. |
+
+### 4.3 Groups and members (`URS-3xx`)
+
+Your features (2) and (4): family and business groups.
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-301 | A user must be able to create a group and becomes its admin. | Must | Draft | |
+| URS-302 | An admin must be able to invite people to a group (e.g. by link or email). | Must | Draft | |
+| URS-303 | A user must be able to belong to several groups at once (e.g. Family and Business) and switch between them easily. | Must | Draft | Your feature (4). |
+| URS-304 | Data from one group must never appear in another group. | Must | Draft | Business data stays separate from family data. |
+| URS-305 | An admin must be able to remove a member from the group. | Must | Draft | Open question: what happens to the expenses that member added? |
+| URS-306 | A group should be able to have more than one admin (e.g. both spouses). | Should | Draft | Avoids the group being stuck if one admin loses access. |
+| URS-307 | A member should be able to leave a group. | Should | Draft | |
+| URS-308 | A group should have a type (Family, Business, Other) that switches on suitable default subgroups and categories. | Could | Draft | Makes setup faster. |
+
+### 4.4 Subgroups (`URS-4xx`)
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-401 | An admin must be able to create subgroups inside a group (e.g. Child, Car, House). | Must | Draft | |
+| URS-402 | The app must offer built-in subgroup templates (e.g. Child, Car, House, Pets) and also allow custom subgroups. | Must | Draft | |
+| URS-403 | Each expense must belong to one group and may belong to one subgroup. | Must | Draft | Open question: can an expense have no subgroup ("General")? |
+| URS-404 | Some subgroup types must be able to offer special features (e.g. Child, see `URS-6xx`). | Must | Draft | Design the system so new special types can be added later. |
+| URS-405 | An admin should be able to control which members can see or use each subgroup. | Should | Draft | E.g. a child only sees their own subgroup. |
+| URS-406 | A user should be able to set a spending limit (budget) per subgroup per month. | Should | Draft | **Suggestion.** It's a budget app, so planned vs actual is a core feature. |
+
+### 4.5 Categories (`URS-5xx`)
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-501 | The app must provide built-in categories (e.g. Groceries, Transport, Bills, Eating out, Health, Entertainment). | Must | Draft | |
+| URS-502 | A user/admin must be able to create, rename and hide custom categories. | Must | Draft | Open question: who may create categories in a group, only admins or everyone? |
+| URS-503 | A subgroup should be able to have its own category list (e.g. Car: Fuel, Insurance, Service). | Should | Draft | Matches your "subgroup, then category in the subgroup". |
+| URS-504 | Categories should have an icon and colour so they are quick to recognise in quick entry. | Should | Draft | |
+| URS-505 | A user should be able to set a monthly limit per category. | Could | Draft | **Suggestion.** |
+
+### 4.6 Child and allowance (`URS-6xx`)
+
+Your feature (3): teach children to budget.
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-601 | An admin must be able to create a Child subgroup linked to a child member. | Must | Draft | |
+| URS-602 | A parent must be able to record allowance given to the child (amount and date). | Must | Draft | |
+| URS-603 | The child must be able to record their own spending against their allowance. | Must | Draft | |
+| URS-604 | The parent must be able to see the child's balance and spending. | Must | Draft | |
+| URS-605 | The child should see a simple view: money received, money spent, money left. | Should | Draft | Kids need a simpler screen than adults. |
+| URS-606 | A parent should be able to set a recurring allowance (e.g. 10 every Saturday). | Should | Draft | **Suggestion.** |
+| URS-607 | A child should be able to set a savings goal (e.g. "New bike: 120"). | Could | Draft | **Suggestion.** Great for teaching. |
+| URS-608 | A parent should be able to add short comments or tips on a child's expense. | Could | Draft | **Suggestion.** Turns tracking into a conversation. |
+| URS-609 | A young child should be able to take part even without their own phone (parent enters on their behalf). | Could | Draft | **Suggestion.** |
+
+### 4.7 Permissions (`URS-7xx`)
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-701 | An admin must be able to assign permissions to each member of a group. | Must | Draft | |
+| URS-702 | **Keep me accountable:** when this is on for a member, everything that member records in the group is visible to the admin(s). | Must | Draft | Your example for a child. Open question: can an adult switch this on for themselves? |
+| URS-703 | **Notify:** an admin must be able to ask to be notified every time an expense is added, for a chosen category, subgroup or member. | Must | Draft | See also `URS-8xx`. |
+| URS-704 | The app should have a few standard roles to make setup quick: Admin, Adult member, Child, Viewer (read only). | Should | Draft | **Suggestion.** Roles are a preset bundle of permissions; admins can still fine-tune. |
+| URS-705 | A member must be able to see which permissions apply to them. | Must | Draft | **Suggestion.** Fairness and trust: nobody should be watched without knowing. |
+| URS-706 | A member should be able to record private expenses that other members can't see, unless a permission like URS-702 says otherwise. | Should | Draft | Open question, see Section 5. |
+
+### 4.8 Notifications (`URS-8xx`)
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-801 | The app must send a push notification when a rule from URS-703 matches. | Must | Draft | |
+| URS-802 | A user should be able to mute notifications or get a daily summary instead of one per expense. | Should | Draft | **Suggestion.** One message per coffee gets annoying fast. |
+| URS-803 | The app should warn when a subgroup or category is close to its limit (e.g. 80%). | Could | Draft | **Suggestion.** Depends on URS-406 / URS-505. |
+
+### 4.9 Privacy, security and data (`URS-9xx`)
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-901 | Users must only see data from groups they belong to, and only what their permissions allow. | Must | Draft | |
+| URS-902 | Children's data must be collected only with a parent's consent and kept to the minimum needed. | Must | Draft | **Suggestion.** Laws like GDPR (EU) and COPPA (US) have special rules for children. Check which apply to you. |
+| URS-903 | Data must be sent over encrypted connections and stored securely. | Must | Draft | Most hosting services do this by default. |
+| URS-904 | The app should let the user lock it with a PIN or fingerprint/face. | Could | Draft | **Suggestion.** Phones get shared with kids. |
+| URS-905 | The app must support the currency the group uses, and amounts must be stored exactly (no rounding errors). | Must | Draft | **Suggestion.** Open question: one currency per group, or several? |
+
+### 4.10 Reports and overview (`URS-10xx`)
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-1001 | A user must be able to see a list of expenses, filterable by group, subgroup, category, member and date. | Must | Draft | |
+| URS-1002 | A user must see totals per month per category and subgroup. | Must | Draft | |
+| URS-1003 | A user should see simple charts (e.g. spending by category this month). | Should | Draft | |
+| URS-1004 | A user must be able to edit or delete an expense they added. | Must | Draft | Open question: can admins edit other people's expenses? |
+| URS-1005 | A user should be able to record recurring expenses (rent, subscriptions). | Should | Draft | **Suggestion.** |
+| URS-1006 | A user should be able to record income, not only expenses. | Should | Draft | **Suggestion.** Needed anyway for allowance (URS-602). |
+
+### 4.11 Business groups (`URS-11xx`)
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-1101 | A business group must work with the same groups, subgroups, categories and permissions as a family group. | Must | Draft | Keeps the design simple: business is just another group type. |
+| URS-1102 | A business group should have business-style default categories (Supplies, Rent, Marketing, Salaries). | Could | Draft | |
+| URS-1103 | A business group should allow attaching a receipt photo to an expense. | Could | Draft | Useful for the accountant. |
+
+---
+
+## 5. Ideas and open questions
+
+A parking place for things that are not decided yet. Add freely; tidy up later.
+
+### 5.1 Open questions for Vladimir
+
+1. **Platforms:** Android only, iPhone only, or both? What phones do you, your wife and your brother's family use?
+2. **Quick entry:** which feels best to you: a home-screen widget with category buttons, a long-press shortcut on the app icon, a notification-bar tile, or something else? (See Note A in 4.1.)
+3. **Privacy between spouses:** in a family group, does every adult see every expense by default, or can someone keep some expenses private?
+4. **Who can create categories and subgroups:** only admins, or every adult member?
+5. **Children:** from what age should a child have their own login? Is a child's account always inside a family group?
+6. **Currency:** one currency per group is simplest. Do you need several (e.g. travel)?
+7. **Removing members:** when someone leaves a group, do their past expenses stay in the group?
+8. **Business needs:** what does your brother's business actually want to track? Is it just expenses, or also income and invoices?
+9. **Public repo:** the GitHub repo is currently public. Are you happy for this to be an open-source project, or should it be private?
+10. **Free vs. app stores (most important):** given Note B in Section 4.0, which do you prefer?
+    - (a) Start as a free installable web app (PWA) for everyone, phone widgets later if money ever allows;
+    - (b) Android-first, shared free as an APK, with a real widget; iPhone users use the web version;
+    - (c) something else.
+
+### 5.2 Ideas not yet requirements
+
+- Split an expense between two subgroups or categories.
+- "Who owes whom" between members (like splitting bills).
+- Scan a receipt photo and fill in the amount automatically.
+- Gamification for children (badges for saving, streaks).
+- Shared shopping list connected to the Groceries category.
+- Smartwatch quick entry.
+- Web version for looking at reports on a bigger screen.
+
+---
+
+## 6. Change log
+
+| Date | Version | Change | By |
+|---|---|---|---|
+| 2026-12-08 | 0.1 | First draft from Vladimir's initial idea. | Claude |
