@@ -2,7 +2,7 @@
 
 Your checklist for the Budget Tracker project. Tick boxes (`- [x]`) as you go, either by editing this file in a pull request or directly on GitHub.
 
-**Golden rule for this project: everything must cost $0.** Before adding any tool or service, check it has a free plan that is enough for us (see `URS-005` in [URS.md](URS.md)).
+**Golden rule for this project: everything must cost $0.** Before adding any tool or service, check it has a free plan that is enough for us (see `URS-005` in [URS.md](URS.md) and [FREE-STACK.md](FREE-STACK.md)).
 
 > **Wording note:** you wrote "MR" (merge request) and "GitLab". You chose GitHub, where the same thing is called a **pull request (PR)**. This document uses GitHub words.
 
@@ -11,7 +11,10 @@ Your checklist for the Budget Tracker project. Tick boxes (`- [x]`) as you go, e
 ## 1. Right now
 
 - [ ] Review and merge the pull request that adds `docs/URS.md` and `docs/TODO.md`.
-- [ ] Answer the open questions in [URS.md, Section 5.1](URS.md#51-open-questions-for-vladimir). Question 10 (free vs. app stores) matters most.
+- [ ] Read [PROJECT-GUIDE.md](PROJECT-GUIDE.md) to see where every document lives.
+- [ ] Read [FREE-STACK.md](FREE-STACK.md): how we keep everything at $0 (hosting, database, login, notifications) and what would cost money.
+- [ ] Read the Known problems in [URS.md, Section 5.3](URS.md#53-known-problems), especially KP-01 (no real home-screen widget).
+- [ ] Answer the remaining open questions in [URS.md, Section 5.1](URS.md#51-open-questions-for-vladimir).
 - [ ] Mark the URS rows you agree with as `Agreed`.
 
 ## 2. Set up the GitHub repository
@@ -30,7 +33,7 @@ Your checklist for the Budget Tracker project. Tick boxes (`- [x]`) as you go, e
 - [ ] Add a **pull request template** (`.github/pull_request_template.md`) with: what changed, which issue/URS ID it relates to, how it was tested, screenshots.
 - [ ] Create **labels**: `feature`, `bug`, `docs`, `good first issue`, `question`, `blocked`.
 - [ ] Create a **GitHub Project board** (Projects tab → New project → Board) with columns: `Backlog`, `To do`, `In progress`, `In review`, `Done`.
-- [ ] Update `README.md` with a short description and links to the docs.
+- [x] Update `README.md` with a short description and a link to [PROJECT-GUIDE.md](PROJECT-GUIDE.md).
 
 I can do the template, CODEOWNERS, labels and README steps for you in a PR whenever you want. The Settings steps (collaborator, branch rules) need you, because they are account settings.
 
@@ -59,13 +62,11 @@ Each phase ends with a document in `docs/` that you review in a PR.
 - [ ] **Wireframes**: rough sketches of the main screens (quick entry, group view, child view). Paper, Excalidraw or Figma free plan are all fine.
 
 ### Phase 3: Choose language, framework and services
-- [ ] Decide URS open question 10 (PWA vs. Android-first vs. other). This drives everything else.
-- [ ] Compare 2 or 3 options in `docs/decisions/001-tech-stack.md`. Candidates to research:
-  - **Front end / app:** Flutter (Dart), React Native (TypeScript), or a PWA (TypeScript with React/Svelte/Vue).
-  - **Back end / database:** a hosted service with a free tier such as Supabase (Postgres) or Firebase, or a self-written API.
-  - **Hosting for a web app:** free static hosting such as GitHub Pages, Cloudflare Pages, Netlify or Vercel.
-- [ ] For each option check: is it free at our size, can it do quick entry / widgets, does it work offline, is it good for learning.
-- [ ] Re-check current free-tier limits and app-store fees (they change).
+- [x] Decide the app type: **installable web app (PWA)** so it works on Android and iPhone for $0 (URS-002, URS-005).
+- [ ] Read [FREE-STACK.md](FREE-STACK.md). Its current recommendation: PWA on Cloudflare Pages, Supabase for database and login, Web Push for notifications, GitHub Actions for CI. Firebase is the fallback.
+- [ ] Choose the front-end framework (FREE-STACK suggests React + Vite + TypeScript) and write the decision down in `docs/decisions/001-tech-stack.md`.
+- [ ] Build a tiny prototype of the KP-01 workarounds (icon opens "Add expense", Android shortcuts, iPhone Shortcuts button) to see how close to a widget we get.
+- [ ] Re-check free-tier limits before starting (they change).
 
 > *Why a decision record?* A short file that says "we chose X because Y" helps future-you and your brother understand why, and it's a standard software engineering habit (called an ADR, Architecture Decision Record).
 
@@ -108,7 +109,7 @@ Your goals differ a little: he wants to learn **coding**, you want to learn **so
 
 These are my recommendations. Agree, change or ignore them.
 
-- **Cost reality check:** building and hosting can be free, but the Apple App Store (~$99/year) and Google Play (~$25 once) are not. Free routes are a PWA (works on both phones, no real widgets) or Android APK sharing. Please decide question 10 in the URS before choosing a stack. Details in URS Note B.
+- **Cost reality check:** building and hosting can be free, but the Apple App Store (~$99/year) and Google Play (~$25 once) are not. We chose a PWA, which works on both phones for free but has no real widget (known problem KP-01). Details in [FREE-STACK.md](FREE-STACK.md).
 - **Offline first:** you'll often add expenses in a shop with bad signal. Plan for offline entry and later sync from the start, because adding it afterwards is hard (URS-106).
 - **Money is not a decimal number in code:** store amounts as whole cents (e.g. 350 for 3.50) or use a decimal type, never floating point, which causes rounding errors. Decide currency handling early (URS-905).
 - **Children's data:** privacy laws (GDPR in the EU, COPPA in the US) have stricter rules for children. Collect the minimum, require parent consent, and make it easy to delete (URS-902).

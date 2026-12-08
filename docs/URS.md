@@ -2,7 +2,7 @@
 
 **Project:** Budget Tracker (working name)
 **Owner:** Vladimir
-**Document status:** Draft v0.1
+**Document status:** Draft v0.2
 **Last updated:** 2026-12-08
 
 ---
@@ -93,7 +93,7 @@ Using the same words everywhere avoids confusion between you, your brother and t
 | URS-001 | The app must be free to use. No paid tiers, no paywalled features. | Must | Draft | Core constraint. |
 | URS-005 | **Zero cost to build, host and run.** Every tool, service, hosting plan and distribution channel used must be free, including deploying the app so other people (not just the family) can use it. | Must | Draft | Hard constraint from Vladimir: no budget at all. See note B below. |
 | URS-006 | The app must keep working within free-tier limits of the chosen services, and the design must avoid features that would force a paid plan (e.g. large file storage, SMS). | Must | Draft | **Suggestion.** E.g. receipt photos (URS-105) use storage quickly; SMS sign-in costs money, email sign-in is free. |
-| URS-002 | The app must work on the phones the family uses. | Must | Draft | Open question: Android, iPhone or both? |
+| URS-002 | The app must work on both Android and iPhone. | Must | Agreed | Decided 2026-12-08 by Vladimir. Leads to an installable web app (PWA), see [FREE-STACK.md](FREE-STACK.md). |
 | URS-003 | The app should not show ads. | Should | Draft | **Suggestion.** Ads usually come with tracking, which clashes with child data (URS-9xx). |
 | URS-004 | The app should be usable in more than one language. | Could | Draft | **Suggestion.** Cheap to plan for now, expensive to add later. |
 
@@ -103,7 +103,7 @@ Using the same words everywhere avoids confusion between you, your brother and t
 > - A **Progressive Web App (PWA)** is a website that can be installed on the home screen of both Android and iPhone, and can be hosted for free. The trade-off: PWAs can't make real home-screen widgets, so quick entry (URS-101) would rely on a home-screen icon or app shortcut instead.
 > - Free hosting/database tiers have limits (storage, users, and some pause inactive projects). Fine for a family; might not be for many public users.
 >
-> So "completely free" and "widget on iPhone" pull against each other. This is the most important decision to make before choosing the tech stack (see open question 10 in Section 5, and the TODO). Prices and limits change, so we'll re-check them during the stack research.
+> So "completely free" and "widget on iPhone" pull against each other. **Decision (2026-12-08):** the app must work on both Android and iPhone for $0, so it will be an installable web app (PWA). The missing widget is recorded as known problem KP-01 in Section 5.3. The full free-stack research is in [FREE-STACK.md](FREE-STACK.md). Prices and limits change, so re-check them before relying on them.
 
 ### 4.1 Quick expense entry (`URS-1xx`)
 
@@ -111,7 +111,7 @@ Your feature (1): add an expense without opening and navigating the app.
 
 | ID | Requirement | Priority | Status | Notes |
 |---|---|---|---|---|
-| URS-101 | A user must be able to start adding an expense from the phone's home screen or lock-screen area without opening the full app. The phone may need to be unlocked. | Must | Draft | See note A below. |
+| URS-101 | A user must be able to start adding an expense from the phone's home screen or lock-screen area without opening the full app. The phone may need to be unlocked. | Must | Draft | **Known problem KP-01** (Section 5.3): a PWA can't have a real widget. We get as close as possible. See note A below. |
 | URS-102 | In quick entry, the user must be able to enter an amount and pick a category in as few taps as possible (target: under 5 seconds). | Must | Draft | |
 | URS-103 | Quick entry should remember the last used or most used categories and show them first. | Should | Draft | |
 | URS-104 | Quick entry should let the user choose which group/subgroup the expense goes to, defaulting to the last one used. | Should | Draft | Important once a user is in several groups. |
@@ -239,7 +239,7 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 
 ### 5.1 Open questions for Vladimir
 
-1. **Platforms:** Android only, iPhone only, or both? What phones do you, your wife and your brother's family use?
+1. ~~**Platforms:**~~ Answered: both Android and iPhone (URS-002).
 2. **Quick entry:** which feels best to you: a home-screen widget with category buttons, a long-press shortcut on the app icon, a notification-bar tile, or something else? (See Note A in 4.1.)
 3. **Privacy between spouses:** in a family group, does every adult see every expense by default, or can someone keep some expenses private?
 4. **Who can create categories and subgroups:** only admins, or every adult member?
@@ -248,10 +248,7 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 7. **Removing members:** when someone leaves a group, do their past expenses stay in the group?
 8. **Business needs:** what does your brother's business actually want to track? Is it just expenses, or also income and invoices?
 9. **Public repo:** the GitHub repo is currently public. Are you happy for this to be an open-source project, or should it be private?
-10. **Free vs. app stores (most important):** given Note B in Section 4.0, which do you prefer?
-    - (a) Start as a free installable web app (PWA) for everyone, phone widgets later if money ever allows;
-    - (b) Android-first, shared free as an APK, with a real widget; iPhone users use the web version;
-    - (c) something else.
+10. ~~**Free vs. app stores:**~~ Answered: installable web app (PWA) for both phones, widget treated as known problem KP-01.
 
 ### 5.2 Ideas not yet requirements
 
@@ -263,6 +260,16 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 - Smartwatch quick entry.
 - Web version for looking at reports on a bigger screen.
 
+### 5.3 Known problems
+
+Problems we already know we will run into. Keep them visible so nobody is surprised later.
+
+| ID | Problem | Affects | Plan |
+|---|---|---|---|
+| KP-01 | **No real home-screen widget.** A PWA can't draw a widget on the home or lock screen, so "add an expense without opening the app" can't be done exactly as imagined. | URS-101, URS-102 | Get as close as possible: (1) the app icon opens straight on the "Add expense" screen; (2) Android long-press shortcuts on the icon ("Add expense", "View group"); (3) on iPhone, a Shortcuts-app button on the home screen or the Action button that opens the add-expense page. Revisit real widgets only if money for app stores ever becomes available. |
+| KP-02 | **iPhone notifications are weaker.** Web push on iPhone needs iOS 16.4+, the app must be added to the home screen first, and delivery is less reliable than on Android. | URS-703, URS-801 | Also show an in-app activity feed so no notification is missed. |
+| KP-03 | **Free-tier limits.** The free database pauses after 7 days without activity and has size and traffic limits. | URS-005, URS-006 | Daily keep-alive job and weekly backup with GitHub Actions. Never add a credit card. Details in [FREE-STACK.md](FREE-STACK.md). |
+
 ---
 
 ## 6. Change log
@@ -270,3 +277,4 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 | Date | Version | Change | By |
 |---|---|---|---|
 | 2026-12-08 | 0.1 | First draft from Vladimir's initial idea. | Claude |
+| 2026-12-08 | 0.2 | Zero-cost requirements (URS-005, URS-006). Decision: both Android and iPhone via PWA. Added Known problems (5.3). | Claude |
