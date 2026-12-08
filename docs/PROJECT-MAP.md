@@ -14,6 +14,8 @@ This file does not explain the code. It explains **where things are** and **wher
 | Where everything lives (this file) | [docs/PROJECT-MAP.md](PROJECT-MAP.md) |
 | Which tools and services we use, why, their free limits, and known problems | [docs/FREE-STACK.md](FREE-STACK.md) |
 | Rules for AI assistants working in this repo | [CLAUDE.md](../CLAUDE.md) |
+| Detailed repo guide, requirements and TODO | [PROJECT-GUIDE.md](PROJECT-GUIDE.md), [URS.md](URS.md), [TODO.md](TODO.md) |
+| Branching strategy | [BRANCHING.md](BRANCHING.md) |
 | What has changed and why | Pull requests and commit history on GitHub |
 
 ## Folder structure
@@ -26,7 +28,11 @@ budgetTracker/
 ├── CLAUDE.md            Rules for AI assistants (read FREE-STACK.md first, $0 rule)
 └── docs/
     ├── PROJECT-MAP.md   This file
-    └── FREE-STACK.md    Free tech stack, limits, known problems, next steps
+    ├── FREE-STACK.md    Free tech stack, limits, known problems, next steps
+    ├── PROJECT-GUIDE.md Detailed guide to the docs
+    ├── PROJECT-OVERVIEW.md Short intro and status
+    ├── URS.md, TODO.md  Requirements and task list
+    └── BRANCHING.md     Branching strategy (lives on dev until released)
 ```
 
 Planned, once code starts (update this section when it happens):
