@@ -11,7 +11,7 @@ A free budget tracker for families and small businesses, with very fast expense 
 | I want to know... | Read |
 |---|---|
 | What the app should do, and why | [URS.md](URS.md) (User Requirements Specification) |
-| The brother's Ukrainian requirements, translated, with a mapping to URS IDs | [BROTHER-REQUIREMENTS.md](BROTHER-REQUIREMENTS.md) |
+| The brother's Ukrainian requirements, translated, with a mapping to URS IDs | [URS.md, Appendix (Section 7)](URS.md#7-appendix-the-brothers-requirements) |
 | What is still undecided or known to be a problem | [URS.md, Section 5](URS.md#5-ideas-and-open-questions) (open questions, ideas, known problems) |
 | How we keep everything free, and which services we use | [FREE-STACK.md](FREE-STACK.md) |
 | What to do next, and how we work together | [TODO.md](TODO.md) |
@@ -36,7 +36,6 @@ budgetTracker/
 │   ├── PROJECT-OVERVIEW.md  Short intro and status
 │   ├── BRANCHING.md       Branching strategy (dev, next, main)
 │   ├── URS.md             User requirements (what and why)
-│   ├── BROTHER-REQUIREMENTS.md  Brother's message: translation and mapping to URS IDs
 │   ├── FREE-STACK.md      Zero-cost technology plan
 │   ├── TODO.md            Checklist, roadmap and teamwork rules
 │   ├── FRS.md             (later) Functional requirements (exactly how it behaves)

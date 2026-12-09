@@ -17,7 +17,7 @@ Your checklist for the Budget Tracker project. Tick boxes (`- [x]`) as you go, e
 - [ ] Answer the remaining open questions in [URS.md, Section 5.1](URS.md#51-open-questions-for-vladimir).
 - [ ] Mark the URS rows you agree with as `Agreed`.
 - [ ] Review the three new feature ideas added on 2026-12-09: money requests and expense requests ([URS 4.12](URS.md#412-requests-between-members-urs-12xx)) and friends and debts ([URS 4.13](URS.md#413-friends-and-debts-iou-urs-13xx)), then answer open questions 11 to 19 in [Section 5.1](URS.md#51-open-questions-for-vladimir).
-- [ ] Read the brother's translated message and how it maps to the URS: [BROTHER-REQUIREMENTS.md](BROTHER-REQUIREMENTS.md). Answer open questions 20 to 40 in [URS.md, Section 5.1](URS.md#51-open-questions-for-vladimir) (especially the "probably forgotten" ones, 31 to 40) and send the list to your brother, he asked "what did I forget?".
+- [ ] Read the brother's translated message and how it maps to the URS: [URS.md, Appendix (Section 7)](URS.md#7-appendix-the-brothers-requirements). Answer open questions 20 to 40 in [URS.md, Section 5.1](URS.md#51-open-questions-for-vladimir) (especially the "probably forgotten" ones, 31 to 40) and send the list to your brother, he asked "what did I forget?".
 - [ ] Review the new security notes on saving payment details ([URS.md, 5.4](URS.md#54-saving-payment-details-security-and-privacy-review)) and decide question 28 and 29.
 - [ ] Check which free exchange-rate source covers ZAR and UAH (KP-04).
 

@@ -15,7 +15,7 @@ This file does not explain the code. It explains **where things are** and **wher
 | Which tools and services we use, why, their free limits, and known problems | [docs/FREE-STACK.md](FREE-STACK.md) |
 | Rules for AI assistants working in this repo | [CLAUDE.md](../CLAUDE.md) |
 | Detailed repo guide, requirements and TODO | [PROJECT-GUIDE.md](PROJECT-GUIDE.md), [URS.md](URS.md), [TODO.md](TODO.md) |
-| Brother's requirements, translated and mapped to URS IDs | [BROTHER-REQUIREMENTS.md](BROTHER-REQUIREMENTS.md) |
+| Brother's requirements, translated and mapped to URS IDs | [URS.md, Appendix (Section 7)](URS.md#7-appendix-the-brothers-requirements) |
 | Branching strategy | [BRANCHING.md](BRANCHING.md) |
 | What has changed and why | Pull requests and commit history on GitHub |
 
@@ -33,7 +33,6 @@ budgetTracker/
     ├── PROJECT-GUIDE.md Detailed guide to the docs
     ├── PROJECT-OVERVIEW.md Short intro and status
     ├── URS.md, TODO.md  Requirements and task list
-    ├── BROTHER-REQUIREMENTS.md  Brother's message (translated) mapped to URS IDs
     └── BRANCHING.md     Branching strategy (lives on dev until released)
 ```
 
