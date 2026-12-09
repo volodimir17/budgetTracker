@@ -576,6 +576,6 @@ That's roughly it. **What did I forget?**
 | 14 | **Donut chart**, colour per category chosen by the user | URS-1611, URS-507, URS-1003, URS-504 | New (extends existing) |
 | 15 | **Drill into a category** to see spending per tag | URS-1612 | New |
 | 16 | **Compare months** for a category and its tags | URS-1613 | New |
-| 17 | "What did I forget?" | Open questions 31 to 40 in [URS.md, 5.1](#51-open-questions-for-vladimir) (see section 4 below) | Answered with questions |
+| 17 | "What did I forget?" | Open questions 31 to 40 in [5.1](#51-open-questions-for-vladimir) | Answered with questions |
 
 Vladimir's extra idea from the same message, saving bank/account details so a parent can see how to pay a child who sent a money request, is URS-1701 to URS-1710, with a security review in [Section 5.4](#54-saving-payment-details-security-and-privacy-review).
