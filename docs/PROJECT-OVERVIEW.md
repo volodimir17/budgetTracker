@@ -1,6 +1,6 @@
 # budgetTracker
 
-A free budget tracking app for families and small businesses: fast expense entry, family groups with admins, subgroups (child, car, house), child allowance tracking and per-member permissions. Works on Android and iPhone as an installable web app, and costs $0 to run.
+A free budget tracking app for families and small businesses: fast expense entry, family groups with admins, categories (child, car, house) with tags inside them, child allowance tracking and per-member permissions. Works on Android and iPhone as an installable web app, and costs $0 to run.
 
 **Status:** planning. No application code yet.
 

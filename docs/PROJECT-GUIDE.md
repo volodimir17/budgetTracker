@@ -4,7 +4,7 @@ This guide explains **how the repository is organised and where to find informat
 
 ## What the project is
 
-A free budget tracker for families and small businesses, with very fast expense entry, family groups with admins, subgroups (child, car, house), a child allowance feature, per-member permissions, money and expense requests between members, and friend debt tracking (IOUs). It must cost $0 to build, host and run, and must work on both Android and iPhone.
+A free budget tracker for families and small businesses, with very fast expense entry, family groups with admins, categories (child, car, house) with tags inside them, a child allowance feature, per-member permissions, money and expense requests between members, and friend debt tracking (IOUs). It must cost $0 to build, host and run, and must work on both Android and iPhone.
 
 ## Where to find what
 

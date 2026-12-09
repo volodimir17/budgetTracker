@@ -12,7 +12,7 @@ Limits below were checked on 2026-12-08. Free tiers change, so re-check the link
 | Frontend hosting | **Cloudflare Pages** (`*.pages.dev` address) | GitHub Pages |
 | Backend + database | **Supabase** (Postgres) | Firebase Spark (Firestore) |
 | Login | **Supabase Auth** (email magic link, Google) | Firebase Auth |
-| Permissions (groups, admins, subgroups) | **Postgres Row Level Security** in Supabase | Firestore security rules |
+| Permissions (groups, admins, categories) | **Postgres Row Level Security** in Supabase | Firestore security rules |
 | Push notifications | **Web Push** (standard browser push, VAPID keys) sent from a Supabase Edge Function | Firebase Cloud Messaging |
 | CI and scheduled jobs | **GitHub Actions** (free for public repos) | Cloudflare Pages builds |
 
@@ -56,20 +56,20 @@ Supabase gives you a Postgres database, login, file storage, realtime updates an
 - 500,000 Edge Function calls per month.
 - 2 active projects.
 
-**Why Supabase for this app:** groups, admins, subgroups and per-member permissions are naturally **relational data** (tables that point at each other). Postgres handles this well, and **Row Level Security (RLS)** lets the database itself refuse to show a user expenses from a group they are not in. That means the permission rules live in one place and the app cannot accidentally leak data.
+**Why Supabase for this app:** groups, admins, categories and per-member permissions are naturally **relational data** (tables that point at each other). Postgres handles this well, and **Row Level Security (RLS)** lets the database itself refuse to show a user expenses from a group they are not in. That means the permission rules live in one place and the app cannot accidentally leak data.
 
 A rough data model, to be designed properly later:
 
 ```
 users            (from Supabase Auth)
-groups           id, name, parent_group_id (null = top level, set = subgroup)
+groups           id, name, type (family | business | other)
 group_members    group_id, user_id, role (admin | member | viewer), can_add, can_edit, can_delete
-expenses         id, group_id, created_by, amount, currency, category, note, spent_at
+expenses         id, group_id, created_by, amount, currency, category_id, tag_id (optional), note, spent_at
 push_subscriptions user_id, endpoint, keys
 accounts         id, owner_id/group_id, name, description, currency, type (bank | cash | online), archived
 pockets          id, account_id, name
-entries          id, account_id, kind (income | expense | transfer_out | transfer_in | opening | adjustment), amount (whole cents), currency, rate_used, category, tag, linked_entry_id (transfers), created_by
-categories       id, name, type (income | expense), colour, special (child_allowance | fees | none)
+entries          id, account_id, kind (income | expense | transfer_out | transfer_in | opening | adjustment), amount (whole cents), currency, rate_used, category_id, tag_id, linked_entry_id (transfers), created_by
+categories       id, group_id, name, type (income | expense), colour, special (child_allowance | fees | none), linked_member_id (for the Child category)
 tags             id, category_id, name
 exchange_rates   date, base, currency, rate   (filled by a daily job)
 payment_details  id, owner_id, label, bank, holder, account_no (maybe encrypted), reference, visible_to (list)
@@ -171,6 +171,6 @@ A third, more hands-on option is **Cloudflare Workers + D1** (SQLite: 5 GB, 5 mi
 0. **Read this file first** before starting any new feature, and check that the feature can be built within the $0 rule.
 1. Create a free Supabase project and a free Cloudflare account (no card).
 2. Scaffold the PWA (React + Vite + TypeScript is a common, well-documented choice for learners).
-3. Design the database tables and Row Level Security rules for groups, subgroups and roles.
+3. Design the database tables and Row Level Security rules for groups, categories and roles.
 4. Add a GitHub Actions workflow for tests, the daily keep-alive ping and backups.
 5. Add Web Push once the basic "add expense" flow works.

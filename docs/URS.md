@@ -2,7 +2,7 @@
 
 **Project:** Budget Tracker (working name)
 **Owner:** Vladimir
-**Document status:** Draft v0.4
+**Document status:** Draft v0.5
 **Last updated:** 2026-12-09
 
 ---
@@ -72,18 +72,17 @@ Using the same words everywhere avoids confusion between you, your brother and t
 |---|---|
 | **User** | A person with an account in the app. |
 | **Group** | A shared budget space, such as "Our Family" or "Brother's Business". A user can belong to several groups. |
-| **Admin** | A member of a group who manages it: invites members, sets permissions, creates subgroups. A group has at least one admin. |
+| **Admin** | A member of a group who manages it: invites members, sets permissions, creates categories. A group has at least one admin. |
 | **Member** | Any user who belongs to a group. |
-| **Subgroup** | A part of a group's budget with its own purpose, such as Child, Car or House. Some subgroup types have special features (e.g. the Child subgroup). |
-| **Category** | What money was spent on, such as Groceries, Fuel or Toys. Categories can be built-in or custom. |
-| **Expense** | One record of money spent: amount, date, category, subgroup and who added it. |
+| **Category** | A budget area inside a group, such as Car, Child, House or Groceries. Categories can be built-in or custom. Some categories have special features (e.g. the Child category). |
+| **Expense** | One record of money spent: amount, date, category, optional tag and who added it. |
 | **Income** | One record of money received, such as salary or a child's allowance. |
 | **Account** | A place where money lives: a bank account, a cash wallet, an online balance. Has a name, description and currency. |
 | **Pocket** | A savings folder inside an account (e.g. Tithe, Car, Savings inside a Capitec account). |
 | **Transfer** | Moving money between two of the user's own accounts. Not income and not an expense. |
 | **Adjustment** | A correction of an account balance to match reality. Not income and not an expense. |
 | **Opening balance** | The money already in an account when the user starts using the app. Not income. |
-| **Tag** | A finer label inside a category (category Car, tag Fuel). |
+| **Tag** | A finer label inside one category (category Car, tags Service, Washing, Petrol). |
 | **Base currency** | The currency in which totals across accounts and currencies are shown. |
 | **Payment details** | Bank/account details a user saves so others know how to pay them. Never card numbers, PINs or passwords. |
 | **Allowance** | Money a parent gives a child, recorded as income for the child. |
@@ -126,7 +125,7 @@ Your feature (1): add an expense without opening and navigating the app.
 | URS-101 | A user must be able to start adding an expense from the phone's home screen or lock-screen area without opening the full app. The phone may need to be unlocked. | Must | Draft | **Known problem KP-01** (Section 5.3): a PWA can't have a real widget. We get as close as possible. See note A below. |
 | URS-102 | In quick entry, the user must be able to enter an amount and pick a category in as few taps as possible (target: under 5 seconds). | Must | Draft | |
 | URS-103 | Quick entry should remember the last used or most used categories and show them first. | Should | Draft | |
-| URS-104 | Quick entry should let the user choose which group/subgroup the expense goes to, defaulting to the last one used. | Should | Draft | Important once a user is in several groups. |
+| URS-104 | Quick entry should let the user choose which group the expense goes to, defaulting to the last one used. | Should | Draft | Important once a user is in several groups. |
 | URS-105 | The user should be able to add an optional note or photo of the receipt later, from inside the app. | Could | Draft | Keeps quick entry fast. |
 | URS-106 | Quick entry must work without internet and sync when the phone is back online. | Must | Draft | **Suggestion.** You often pay in shops with poor signal. |
 | URS-107 | The user should be able to set up preset buttons (e.g. "Coffee 3.50") for expenses they repeat often. | Could | Draft | **Suggestion.** Fastest possible entry. |
@@ -156,31 +155,33 @@ Your features (2) and (4): family and business groups.
 | URS-305 | An admin must be able to remove a member from the group. | Must | Draft | Open question: what happens to the expenses that member added? |
 | URS-306 | A group should be able to have more than one admin (e.g. both spouses). | Should | Draft | Avoids the group being stuck if one admin loses access. |
 | URS-307 | A member should be able to leave a group. | Should | Draft | |
-| URS-308 | A group should have a type (Family, Business, Other) that switches on suitable default subgroups and categories. | Could | Draft | Makes setup faster. |
+| URS-308 | A group should have a type (Family, Business, Other) that switches on suitable default categories and tags. | Could | Draft | Makes setup faster. |
 
-### 4.4 Subgroups (`URS-4xx`)
+### 4.4 Categories as budget areas (`URS-4xx`)
+
+The structure has three levels: **Group** (e.g. Family, Business) → **Category** (e.g. Car, Child, House) → **Tag** (e.g. under Car: Service, Washing, Petrol). There is no separate "subgroup" level; what used to be a subgroup is now a category.
 
 | ID | Requirement | Priority | Status | Notes |
 |---|---|---|---|---|
-| URS-401 | An admin must be able to create subgroups inside a group (e.g. Child, Car, House). | Must | Draft | |
-| URS-402 | The app must offer built-in subgroup templates (e.g. Child, Car, House, Pets) and also allow custom subgroups. | Must | Draft | |
-| URS-403 | Each expense must belong to one group and may belong to one subgroup. | Must | Draft | Open question: can an expense have no subgroup ("General")? |
-| URS-404 | Some subgroup types must be able to offer special features (e.g. Child, see `URS-6xx`). | Must | Draft | Design the system so new special types can be added later. |
-| URS-405 | An admin should be able to control which members can see or use each subgroup. | Should | Draft | E.g. a child only sees their own subgroup. |
-| URS-406 | A user should be able to set a spending limit (budget) per subgroup per month. | Should | Draft | **Suggestion.** It's a budget app, so planned vs actual is a core feature. |
+| URS-401 | An admin must be able to create categories inside a group (e.g. Child, Car, House). | Must | Draft | |
+| URS-402 | The app must offer built-in category templates (e.g. Child, Car, House, Pets, Groceries) and also allow custom categories. | Must | Draft | |
+| URS-403 | Each expense must belong to one group and one category, and may have one tag. | Must | Draft | Open question 41: is there a default "General" category for quick entry when the user does not choose? |
+| URS-404 | Some categories must be able to offer special features (e.g. Child, see `URS-6xx`). | Must | Draft | Design the system so new special types can be added later. |
+| URS-405 | An admin should be able to control which members can see or use each category. | Should | Draft | E.g. a child only sees their own Child category. Open question 42. |
+| URS-406 | A user should be able to set a spending limit (budget) per category per month. | Should | Draft | **Suggestion.** It's a budget app, so planned vs actual is a core feature. |
 
-### 4.5 Categories (`URS-5xx`)
+### 4.5 Category settings, types and special categories (`URS-5xx`)
 
 | ID | Requirement | Priority | Status | Notes |
 |---|---|---|---|---|
 | URS-501 | The app must provide built-in categories (e.g. Groceries, Transport, Bills, Eating out, Health, Entertainment). | Must | Draft | |
 | URS-502 | A user/admin must be able to create, rename and hide custom categories. | Must | Draft | Open question: who may create categories in a group, only admins or everyone? |
-| URS-503 | A subgroup should be able to have its own category list (e.g. Car: Fuel, Insurance, Service). | Should | Draft | Matches your "subgroup, then category in the subgroup". |
+| URS-503 | A category should be able to come with suggested tags (e.g. Car: Petrol, Service, Washing). | Should | Draft | Matches your "group, then category, then tags". See URS-1601. |
 | URS-504 | Categories should have an icon and colour so they are quick to recognise in quick entry. | Should | Draft | |
-| URS-505 | A user should be able to set a monthly limit per category. | Could | Draft | **Suggestion.** |
+| URS-505 | A user should be able to set a monthly limit per tag. | Could | Draft | **Suggestion.** The per-category limit is URS-406. |
 | URS-506 | Categories must have a **type**: Expense or Income. Income categories (e.g. "Salary Joan", "Salary Vova", "Gift") are created by the user in the same way as expense categories. | Must | Draft | Brother: "add your own income categories". Added 2026-12-09. |
 | URS-507 | The user must choose the category's **colour** when creating it, and may change it later. The colour is used in charts (URS-1611). | Should | Draft | Extends URS-504. Added 2026-12-09. |
-| URS-508 | The app must provide **special categories** with extra behaviour. First one: **Child allowance**. Opening it shows the child's own categories and statistics. | Must | Draft | Brother: "child allowance: if you open it you can see the child's categories and statistics". Ties to URS-601 to URS-605: it is the parent's entry point into the Child subgroup. Open question 30. |
+| URS-508 | The app must provide **special categories** with extra behaviour. First one: **Child allowance**. Opening it shows the child's tags and statistics. | Must | Draft | Brother: "child allowance: if you open it you can see the child's categories and statistics". Ties to URS-601 to URS-605: it is the parent's entry point into the Child category. Open questions 30 and 41. |
 | URS-509 | Built-in categories must include **Fees** (used automatically for transfer fees, URS-1405) and must not be deletable. | Should | Draft | Added 2026-12-09. |
 | URS-510 | A user should be able to create categories and tags in their own language (any text, including Ukrainian). | Must | Draft | Added 2026-12-09. Names are just text, so this is mostly about testing special characters. |
 
@@ -190,7 +191,7 @@ Your feature (3): teach children to budget.
 
 | ID | Requirement | Priority | Status | Notes |
 |---|---|---|---|---|
-| URS-601 | An admin must be able to create a Child subgroup linked to a child member. | Must | Draft | |
+| URS-601 | An admin must be able to create a Child category linked to a child member. | Must | Draft | |
 | URS-602 | A parent must be able to record allowance given to the child (amount and date). | Must | Draft | |
 | URS-603 | The child must be able to record their own spending against their allowance. | Must | Draft | |
 | URS-604 | The parent must be able to see the child's balance and spending. | Must | Draft | |
@@ -206,7 +207,7 @@ Your feature (3): teach children to budget.
 |---|---|---|---|---|
 | URS-701 | An admin must be able to assign permissions to each member of a group. | Must | Draft | |
 | URS-702 | **Keep me accountable:** when this is on for a member, everything that member records in the group is visible to the admin(s). | Must | Draft | Your example for a child. Open question: can an adult switch this on for themselves? |
-| URS-703 | **Notify:** an admin must be able to ask to be notified every time an expense is added, for a chosen category, subgroup or member. | Must | Draft | See also `URS-8xx`. |
+| URS-703 | **Notify:** an admin must be able to ask to be notified every time an expense is added, for a chosen category, tag or member. | Must | Draft | See also `URS-8xx`. |
 | URS-704 | The app should have a few standard roles to make setup quick: Admin, Adult member, Child, Viewer (read only). | Should | Draft | **Suggestion.** Roles are a preset bundle of permissions; admins can still fine-tune. |
 | URS-705 | A member must be able to see which permissions apply to them. | Must | Draft | **Suggestion.** Fairness and trust: nobody should be watched without knowing. |
 | URS-706 | A member should be able to record private expenses that other members can't see, unless a permission like URS-702 says otherwise. | Should | Draft | Open question, see Section 5. |
@@ -219,7 +220,7 @@ Your feature (3): teach children to budget.
 |---|---|---|---|---|
 | URS-801 | The app must send a push notification when a rule from URS-703 matches. | Must | Draft | |
 | URS-802 | A user should be able to mute notifications or get a daily summary instead of one per expense. | Should | Draft | **Suggestion.** One message per coffee gets annoying fast. |
-| URS-803 | The app should warn when a subgroup or category is close to its limit (e.g. 80%). | Could | Draft | **Suggestion.** Depends on URS-406 / URS-505. |
+| URS-803 | The app should warn when a category or tag is close to its limit (e.g. 80%). | Could | Draft | **Suggestion.** Depends on URS-406 / URS-505. |
 | URS-804 | The recipient of a money request or expense request must be notified when it is sent, and the sender must be notified when it is answered. | Must | Draft | Added 2026-12-09. Uses the same free web push as URS-801; see KP-02 for iPhone limits, so also show requests in the in-app feed. |
 | URS-805 | A user must be notified when a friend records, changes or settles a debt with them (URS-1303 to URS-1306). | Should | Draft | Added 2026-12-09. |
 
@@ -237,8 +238,8 @@ Your feature (3): teach children to budget.
 
 | ID | Requirement | Priority | Status | Notes |
 |---|---|---|---|---|
-| URS-1001 | A user must be able to see a list of expenses, filterable by group, subgroup, category, member and date. | Must | Draft | |
-| URS-1002 | A user must see totals per month per category and subgroup. | Must | Draft | |
+| URS-1001 | A user must be able to see a list of expenses, filterable by group, category, tag, member and date. | Must | Draft | |
+| URS-1002 | A user must see totals per month per category, and per tag inside a category. | Must | Draft | |
 | URS-1003 | A user should see simple charts (e.g. spending by category this month). | Should | Draft | |
 | URS-1004 | A user must be able to edit or delete an expense they added. | Must | Draft | Open question: can admins edit other people's expenses? |
 | URS-1005 | A user should be able to record recurring expenses (rent, subscriptions). | Should | Draft | **Suggestion.** |
@@ -248,7 +249,7 @@ Your feature (3): teach children to budget.
 
 | ID | Requirement | Priority | Status | Notes |
 |---|---|---|---|---|
-| URS-1101 | A business group must work with the same groups, subgroups, categories and permissions as a family group. | Must | Draft | Keeps the design simple: business is just another group type. |
+| URS-1101 | A business group must work with the same groups, categories, tags and permissions as a family group. | Must | Draft | Keeps the design simple: business is just another group type. |
 | URS-1102 | A business group should have business-style default categories (Supplies, Rent, Marketing, Salaries). | Could | Draft | |
 | URS-1103 | A business group should allow attaching a receipt photo to an expense. | Could | Draft | Useful for the accountant. |
 
@@ -352,7 +353,7 @@ Brother: tags inside categories (Car: car wash, fuel, service) and a donut chart
 | URS-1612 | A user must be able to tap a category in the chart and see a breakdown **by tag** (amount and share). | Should | Draft | |
 | URS-1613 | A user must be able to **compare months** (or any two periods) for one category and its tags, to see what changed. | Should | Draft | Brother's "buy fewer treats" example. |
 | URS-1614 | Statistics must exclude transfers, opening balances and adjustments (URS-1403, URS-1404, URS-1407), but include transfer fees as expenses. | Must | Draft | Otherwise moving money would look like spending. |
-| URS-1615 | Statistics must be filterable by group, subgroup, member, account and currency, using the base currency (URS-1503) for totals. | Should | Draft | |
+| URS-1615 | Statistics must be filterable by group, category, tag, member, account and currency, using the base currency (URS-1503) for totals. | Should | Draft | |
 | URS-1616 | A separate chart of income by category should be available. | Could | Draft | |
 
 ### 4.17 Saved payment details (`URS-17xx`)
@@ -385,7 +386,7 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 1. ~~**Platforms:**~~ Answered: both Android and iPhone (URS-002).
 2. **Quick entry:** which feels best to you: a home-screen widget with category buttons, a long-press shortcut on the app icon, a notification-bar tile, or something else? (See Note A in 4.1.)
 3. **Privacy between spouses:** in a family group, does every adult see every expense by default, or can someone keep some expenses private?
-4. **Who can create categories and subgroups:** only admins, or every adult member?
+4. **Who can create categories and tags:** only admins, or every adult member?
 5. **Children:** from what age should a child have their own login? Is a child's account always inside a family group?
 6. ~~**Currency:**~~ Answered 2026-12-09 by the brother's message: several currencies are needed (rand, hryvnia, dollar). See URS-15xx and questions 24 and 26.
 7. **Removing members:** when someone leaves a group, do their past expenses stay in the group?
@@ -414,7 +415,7 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 27. **Income categories:** the same list as expense categories, or separate (URS-506 suggests one list with a type)? Can one category be used for both?
 28. **Payment details, encryption:** do you accept encryption in the app with a key the user holds (very safe, but a forgotten key means the details are lost), or only database access rules plus Supabase's default disk encryption (simpler, less safe)? See 5.4.
 29. **Payment details, default visibility:** private until the owner shares them (suggested), or visible to the admins of the group by default? Which fields do your countries need (South Africa: bank, account number, branch code; Ukraine: IBAN)?
-30. **Child allowance category:** is this a category the parent sees in their own list that links to the child's whole subgroup? Can the child see the parent's side? Does the child's allowance sit in a real account of the child?
+30. **Child allowance category:** is this a category the parent sees in their own list that links to the child's whole Child category (its tags and statistics)? Can the child see the parent's side? Does the child's allowance sit in a real account of the child?
 31. **Recurring transactions:** salary, rent and subscriptions repeat (URS-1005). Should the app create them automatically, or only remind you to confirm? Salary day is often not the 1st: should a "month" be able to start on another day?
 32. **Budgets and limits:** the brother only listed tracking. Should income and spending be compared to a plan per month (URS-406, URS-505)? Is this part of the first version?
 33. **Debts and accounts:** when you repay a friend (URS-1306), does the money leave one of your accounts as a transfer-like entry (not an expense), and does a loan you take in show as money in without being income?
@@ -425,10 +426,12 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 38. **Deleting and editing:** can a transfer or an adjustment be edited or deleted later? (Both change balances, so the app would recompute.) Who may do it in a shared account?
 39. **Overdraft and credit cards:** may an account have a negative balance (credit card, loan)? Should there be an account type for that?
 40. **Splitting an entry:** one shop receipt with groceries and cleaning products in two categories (listed in 5.2). Is this needed in the first version?
+41. **Child's own budget structure:** proposal: a parent creates a **Child** category linked to the child member (URS-601). The child's own kinds of spending (Toys, Sweets, Games) are **tags** inside it, and the allowance is income into that category. The parent sees the whole category. Is that enough, or should a child have **several categories of their own** (e.g. Savings, Spending)? Alternative: give each child a small private group of their own that the parent can view. Also: is there a default "General" category for quick entry when none is chosen (URS-403)?
+42. **Part visibility inside a category:** visibility is set per category (URS-405), not per tag. Is that enough? Example: a child sees only their Child category but not the parent's Car category. Should tags ever be hidden from some members inside a visible category?
 
 ### 5.2 Ideas not yet requirements
 
-- Split an expense between two subgroups or categories.
+- Split an expense between two categories or tags.
 - "Who owes whom" between several people at once (split bills in a group, not only one-to-one friend debts, which are URS-13xx).
 - Scan a receipt photo and fill in the amount automatically.
 - Gamification for children (badges for saving, streaks).
@@ -490,6 +493,7 @@ What Vladimir asked: save bank/account details in the profile so that, for examp
 | 2026-12-08 | 0.2 | Zero-cost requirements (URS-005, URS-006). Decision: both Android and iPhone via PWA. Added Known problems (5.3). | Claude |
 | 2026-12-09 | 0.3 | Added three features from Vladimir: money request and expense request (URS-12xx, permissions URS-707/708, notifications URS-804), and friends and debt tracker (URS-13xx, URS-805). New glossary terms and open questions 11 to 19. | Claude |
 | 2026-12-09 | 0.4 | Added the brother's requirements (see Appendix, Section 7): accounts, transfers with fees, opening balances, adjustments, pockets (URS-14xx); multi-currency and exchange rates (URS-15xx); tags and statistics (URS-16xx); income categories, colours, special categories (URS-506 to URS-510); saved payment details (URS-17xx) with a security review (5.4). URS-905 and URS-1006 changed. New known problems KP-04 and KP-05, open questions 20 to 40. | Claude |
+| 2026-12-09 | 0.5 | New structure from Vladimir and his brother: **Group → Category → Tag**. The "subgroup" level is dropped; what was a subgroup (Child, Car, House) is now a category, and tags sit inside categories. Changed glossary, URS-104, 308, 401 to 406, 503, 505, 508, 601, 703, 803, 1001, 1002, 1101, 1615, open questions 4 and 30; new open questions 41 and 42. IDs unchanged. | Claude |
 
 ---
 

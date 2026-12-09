@@ -1,6 +1,6 @@
 # budgetTracker
 
-A free budget tracking app for groups, with subgroups, admins, per-member permissions and expense notifications. It works on Android and iPhone as an installable web app (PWA).
+A free budget tracking app for groups, with categories and tags, admins, per-member permissions and expense notifications. It works on Android and iPhone as an installable web app (PWA).
 
 **Rule: everything must be free.**
 

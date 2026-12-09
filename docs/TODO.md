@@ -62,7 +62,7 @@ Each phase ends with a document in `docs/` that you review in a PR.
 ### Phase 2: FRS and other documents
 - [ ] **FRS** (`docs/FRS.md`): for each URS requirement, what the app exactly does (screens, rules, error cases). IDs like `FRS-101` that point back to `URS-101`.
 - [ ] **Non-functional requirements** (speed, offline, security, cost limits). Could be a section in the FRS.
-- [ ] **Data model draft**: the main "things" (User, Group, Member, Subgroup, Category, Tag, Account, Pocket, Entry (income, expense, transfer, opening, adjustment), ExchangeRate, PaymentDetail, Permission, Request, Friendship, Debt) and how they relate.
+- [ ] **Data model draft**: the main "things" (User, Group, Member, Category, Tag, Account, Pocket, Entry (income, expense, transfer, opening, adjustment), ExchangeRate, PaymentDetail, Permission, Request, Friendship, Debt) and how they relate.
 - [ ] Design accounts and transfers: a transfer is two linked entries, balances are calculated from entries, and statistics ignore transfers, opening balances and adjustments (URS-14xx, URS-1614).
 - [ ] Design exchange rates: daily job, own `exchange_rates` table, rate saved on each entry (URS-15xx, KP-04).
 - [ ] Design saved payment details: fields, row-level security rules, optional encryption, audit log (URS-17xx, URS 5.4).
