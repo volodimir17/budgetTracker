@@ -16,6 +16,7 @@ Your checklist for the Budget Tracker project. Tick boxes (`- [x]`) as you go, e
 - [ ] Read the Known problems in [URS.md, Section 5.3](URS.md#53-known-problems), especially KP-01 (no real home-screen widget).
 - [ ] Answer the remaining open questions in [URS.md, Section 5.1](URS.md#51-open-questions-for-vladimir).
 - [ ] Mark the URS rows you agree with as `Agreed`.
+- [ ] Review the three new feature ideas added on 2026-12-09: money requests and expense requests ([URS 4.12](URS.md#412-requests-between-members-urs-12xx)) and friends and debts ([URS 4.13](URS.md#413-friends-and-debts-iou-urs-13xx)), then answer open questions 11 to 19 in [Section 5.1](URS.md#51-open-questions-for-vladimir).
 
 ## 2. Set up the GitHub repository
 
@@ -58,7 +59,8 @@ Each phase ends with a document in `docs/` that you review in a PR.
 ### Phase 2: FRS and other documents
 - [ ] **FRS** (`docs/FRS.md`): for each URS requirement, what the app exactly does (screens, rules, error cases). IDs like `FRS-101` that point back to `URS-101`.
 - [ ] **Non-functional requirements** (speed, offline, security, cost limits). Could be a section in the FRS.
-- [ ] **Data model draft**: the main "things" (User, Group, Member, Subgroup, Category, Expense, Permission) and how they relate.
+- [ ] **Data model draft**: the main "things" (User, Group, Member, Subgroup, Category, Expense, Permission, Request, Friendship, Debt) and how they relate.
+- [ ] Design how a friend debt is stored so both users see the same record (one shared row both can read, protected by Supabase row-level security), and how requests and debts trigger web push notifications for free (see [FREE-STACK.md](FREE-STACK.md)).
 - [ ] **Wireframes**: rough sketches of the main screens (quick entry, group view, child view). Paper, Excalidraw or Figma free plan are all fine.
 
 ### Phase 3: Choose language, framework and services
@@ -71,7 +73,7 @@ Each phase ends with a document in `docs/` that you review in a PR.
 > *Why a decision record?* A short file that says "we chose X because Y" helps future-you and your brother understand why, and it's a standard software engineering habit (called an ADR, Architecture Decision Record).
 
 ### Phase 4: Diagrams
-- [ ] User flow diagrams for the main features (quick entry, invite a member, child allowance, notify rule).
+- [ ] User flow diagrams for the main features (quick entry, invite a member, child allowance, notify rule, money/expense request, friend debt and repayment).
 - [ ] Entity-relationship diagram (the data model).
 - [ ] Sequence diagram for offline entry and sync.
 - [ ] Tip: write diagrams in **Mermaid** inside Markdown. GitHub draws them automatically, and they live in the repo next to the code (free, versioned, reviewable in PRs).
@@ -80,6 +82,7 @@ Each phase ends with a document in `docs/` that you review in a PR.
 - [ ] Project skeleton, linting, automatic tests on every PR (GitHub Actions, free).
 - [ ] MVP = all `Must` requirements, starting with: sign in, one group, add an expense, list expenses.
 - [ ] Then quick entry, then members and permissions, then child features.
+- [ ] After that (all `Should`/`Could`, not MVP): money and expense requests with admin permissions (URS-12xx), then friends and debt tracker (URS-13xx).
 
 ---
 
