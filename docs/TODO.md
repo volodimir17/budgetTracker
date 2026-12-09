@@ -17,6 +17,9 @@ Your checklist for the Budget Tracker project. Tick boxes (`- [x]`) as you go, e
 - [ ] Answer the remaining open questions in [URS.md, Section 5.1](URS.md#51-open-questions-for-vladimir).
 - [ ] Mark the URS rows you agree with as `Agreed`.
 - [ ] Review the three new feature ideas added on 2026-12-09: money requests and expense requests ([URS 4.12](URS.md#412-requests-between-members-urs-12xx)) and friends and debts ([URS 4.13](URS.md#413-friends-and-debts-iou-urs-13xx)), then answer open questions 11 to 19 in [Section 5.1](URS.md#51-open-questions-for-vladimir).
+- [ ] Read the brother's translated message and how it maps to the URS: [BROTHER-REQUIREMENTS.md](BROTHER-REQUIREMENTS.md). Answer open questions 20 to 40 in [URS.md, Section 5.1](URS.md#51-open-questions-for-vladimir) (especially the "probably forgotten" ones, 31 to 40) and send the list to your brother, he asked "what did I forget?".
+- [ ] Review the new security notes on saving payment details ([URS.md, 5.4](URS.md#54-saving-payment-details-security-and-privacy-review)) and decide question 28 and 29.
+- [ ] Check which free exchange-rate source covers ZAR and UAH (KP-04).
 
 ## 2. Set up the GitHub repository
 
@@ -59,7 +62,10 @@ Each phase ends with a document in `docs/` that you review in a PR.
 ### Phase 2: FRS and other documents
 - [ ] **FRS** (`docs/FRS.md`): for each URS requirement, what the app exactly does (screens, rules, error cases). IDs like `FRS-101` that point back to `URS-101`.
 - [ ] **Non-functional requirements** (speed, offline, security, cost limits). Could be a section in the FRS.
-- [ ] **Data model draft**: the main "things" (User, Group, Member, Subgroup, Category, Expense, Permission, Request, Friendship, Debt) and how they relate.
+- [ ] **Data model draft**: the main "things" (User, Group, Member, Subgroup, Category, Tag, Account, Pocket, Entry (income, expense, transfer, opening, adjustment), ExchangeRate, PaymentDetail, Permission, Request, Friendship, Debt) and how they relate.
+- [ ] Design accounts and transfers: a transfer is two linked entries, balances are calculated from entries, and statistics ignore transfers, opening balances and adjustments (URS-14xx, URS-1614).
+- [ ] Design exchange rates: daily job, own `exchange_rates` table, rate saved on each entry (URS-15xx, KP-04).
+- [ ] Design saved payment details: fields, row-level security rules, optional encryption, audit log (URS-17xx, URS 5.4).
 - [ ] Design how a friend debt is stored so both users see the same record (one shared row both can read, protected by Supabase row-level security), and how requests and debts trigger web push notifications for free (see [FREE-STACK.md](FREE-STACK.md)).
 - [ ] **Wireframes**: rough sketches of the main screens (quick entry, group view, child view). Paper, Excalidraw or Figma free plan are all fine.
 
@@ -82,6 +88,7 @@ Each phase ends with a document in `docs/` that you review in a PR.
 - [ ] Project skeleton, linting, automatic tests on every PR (GitHub Actions, free).
 - [ ] MVP = all `Must` requirements, starting with: sign in, one group, add an expense, list expenses.
 - [ ] Then quick entry, then members and permissions, then child features.
+- [ ] The brother lists accounts, transfers, balance correction, income categories, several currencies, special child-allowance category as mandatory (URS-14xx, URS-15xx, URS-506, URS-508): plan them into the MVP early, because they change the data model for everything else. Tags and donut statistics (URS-16xx) come right after. Saved payment details (URS-17xx) come together with money requests.
 - [ ] After that (all `Should`/`Could`, not MVP): money and expense requests with admin permissions (URS-12xx), then friends and debt tracker (URS-13xx).
 
 ---
