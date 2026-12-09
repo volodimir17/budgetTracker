@@ -66,7 +66,16 @@ groups           id, name, parent_group_id (null = top level, set = subgroup)
 group_members    group_id, user_id, role (admin | member | viewer), can_add, can_edit, can_delete
 expenses         id, group_id, created_by, amount, currency, category, note, spent_at
 push_subscriptions user_id, endpoint, keys
+accounts         id, owner_id/group_id, name, description, currency, type (bank | cash | online), archived
+pockets          id, account_id, name
+entries          id, account_id, kind (income | expense | transfer_out | transfer_in | opening | adjustment), amount (whole cents), currency, rate_used, category, tag, linked_entry_id (transfers), created_by
+categories       id, name, type (income | expense), colour, special (child_allowance | fees | none)
+tags             id, category_id, name
+exchange_rates   date, base, currency, rate   (filled by a daily job)
+payment_details  id, owner_id, label, bank, holder, account_no (maybe encrypted), reference, visible_to (list)
 ```
+
+*Sketch only, added 2026-12-09 from the brother's requirements. Transfers are two linked entries so the total never changes; statistics ignore every kind except income and expense.*
 
 **Risks:**
 
@@ -117,6 +126,20 @@ Use this if Supabase removes or shrinks its free tier.
 - Upgrading Firebase requires a credit card, which breaks the $0 rule.
 
 A third, more hands-on option is **Cloudflare Workers + D1** (SQLite: 5 GB, 5 million row reads and 100,000 row writes per day free). Since 2026-09-01, queries fail when a daily limit is reached until midnight UTC ([changelog](https://developers.cloudflare.com/changelog/post/2026-09-01-d1-free-tier-limit-enforcement/)). You would have to build login yourself, so it is not recommended while learning.
+
+## 7b. Exchange rates and saved payment details (added 2026-12-09)
+
+**Exchange rates (URS-15xx, KP-04)**
+- The app must **not** call a rate service from every phone: free services limit requests per IP or per key, and a key in the frontend would be public.
+- Plan: **one scheduled job per day** (GitHub Actions cron or a Supabase scheduled Edge Function, both free) fetches the rates and writes them into an `exchange_rates` table. Phones read from our own database, so there is one external call a day and rates also work offline from the last copy.
+- Candidate free sources, with the checks still to do: **ExchangeRate-API open endpoint** (no key, daily update, about 160 currencies, asks for attribution) and **Frankfurter** (European Central Bank data, no key, but a shorter currency list (roughly 30, to verify); **it may not list UAH**). Check that **ZAR and UAH** are both available and re-read the current terms before choosing. See [Frankfurter](https://frankfurter.dev/) and [ExchangeRate-API free docs](https://exchangerate-api.com/docs/free).
+- Rates are market rates, not bank rates, so the user can type the real rate on an entry (URS-1506). Past-date rates only if the source keeps history; otherwise we store the rate ourselves from the day we start collecting, and use the rate saved on each entry.
+- Fallback if every free source is poor: let the user type their own rates per currency pair. Still $0.
+
+**Saved payment details (URS-17xx)**
+- Free with what we already use: Postgres row-level security (owner plus allowed viewers only), HTTPS, and encryption at rest provided by the host. Optional app-side encryption uses the browser's built-in Web Crypto, also free. Full review in [URS.md, 5.4](URS.md#54-saving-payment-details-security-and-privacy-review).
+- No card data, ever. This also keeps us out of payment-card rules that would cost money to follow.
+- Payment details must not go into push notification text, logs, or the weekly backup file unless that backup is kept private.
 
 ## 8. How to stay free and safe from free-tier changes
 

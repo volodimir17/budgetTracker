@@ -2,7 +2,7 @@
 
 **Project:** Budget Tracker (working name)
 **Owner:** Vladimir
-**Document status:** Draft v0.3
+**Document status:** Draft v0.4
 **Last updated:** 2026-12-09
 
 ---
@@ -78,6 +78,14 @@ Using the same words everywhere avoids confusion between you, your brother and t
 | **Category** | What money was spent on, such as Groceries, Fuel or Toys. Categories can be built-in or custom. |
 | **Expense** | One record of money spent: amount, date, category, subgroup and who added it. |
 | **Income** | One record of money received, such as salary or a child's allowance. |
+| **Account** | A place where money lives: a bank account, a cash wallet, an online balance. Has a name, description and currency. |
+| **Pocket** | A savings folder inside an account (e.g. Tithe, Car, Savings inside a Capitec account). |
+| **Transfer** | Moving money between two of the user's own accounts. Not income and not an expense. |
+| **Adjustment** | A correction of an account balance to match reality. Not income and not an expense. |
+| **Opening balance** | The money already in an account when the user starts using the app. Not income. |
+| **Tag** | A finer label inside a category (category Car, tag Fuel). |
+| **Base currency** | The currency in which totals across accounts and currencies are shown. |
+| **Payment details** | Bank/account details a user saves so others know how to pay them. Never card numbers, PINs or passwords. |
 | **Allowance** | Money a parent gives a child, recorded as income for the child. |
 | **Permission** | A setting the admin assigns to a member that changes what they can see, do, or what others are told about. |
 | **Money request** | A message from one group member to another asking for money (e.g. a child asks a parent). The app records the request, not the payment. |
@@ -99,7 +107,7 @@ Using the same words everywhere avoids confusion between you, your brother and t
 | URS-006 | The app must keep working within free-tier limits of the chosen services, and the design must avoid features that would force a paid plan (e.g. large file storage, SMS). | Must | Draft | **Suggestion.** E.g. receipt photos (URS-105) use storage quickly; SMS sign-in costs money, email sign-in is free. |
 | URS-002 | The app must work on both Android and iPhone. | Must | Agreed | Decided 2026-12-08 by Vladimir. Leads to an installable web app (PWA), see [FREE-STACK.md](FREE-STACK.md). |
 | URS-003 | The app should not show ads. | Should | Draft | **Suggestion.** Ads usually come with tracking, which clashes with child data (URS-9xx). |
-| URS-004 | The app should be usable in more than one language. | Could | Draft | **Suggestion.** Cheap to plan for now, expensive to add later. |
+| URS-004 | The app should be usable in more than one language. | Could | Draft | **Suggestion.** Cheap to plan for now, expensive to add later. The family speaks English and Ukrainian: open question 36. |
 
 > **Note B: the hidden costs of "free" (please read).** Building and hosting can be done for free, but **publishing to app stores is not**:
 > - **Apple App Store** needs an Apple Developer Program membership (about $99 per year). Without it, an iPhone app can only be installed on your own phone from a Mac, and it expires after 7 days.
@@ -170,6 +178,11 @@ Your features (2) and (4): family and business groups.
 | URS-503 | A subgroup should be able to have its own category list (e.g. Car: Fuel, Insurance, Service). | Should | Draft | Matches your "subgroup, then category in the subgroup". |
 | URS-504 | Categories should have an icon and colour so they are quick to recognise in quick entry. | Should | Draft | |
 | URS-505 | A user should be able to set a monthly limit per category. | Could | Draft | **Suggestion.** |
+| URS-506 | Categories must have a **type**: Expense or Income. Income categories (e.g. "Salary Joan", "Salary Vova", "Gift") are created by the user in the same way as expense categories. | Must | Draft | Brother: "add your own income categories". Added 2026-12-09. |
+| URS-507 | The user must choose the category's **colour** when creating it, and may change it later. The colour is used in charts (URS-1611). | Should | Draft | Extends URS-504. Added 2026-12-09. |
+| URS-508 | The app must provide **special categories** with extra behaviour. First one: **Child allowance**. Opening it shows the child's own categories and statistics. | Must | Draft | Brother: "child allowance: if you open it you can see the child's categories and statistics". Ties to URS-601 to URS-605: it is the parent's entry point into the Child subgroup. Open question 30. |
+| URS-509 | Built-in categories must include **Fees** (used automatically for transfer fees, URS-1405) and must not be deletable. | Should | Draft | Added 2026-12-09. |
+| URS-510 | A user should be able to create categories and tags in their own language (any text, including Ukrainian). | Must | Draft | Added 2026-12-09. Names are just text, so this is mostly about testing special characters. |
 
 ### 4.6 Child and allowance (`URS-6xx`)
 
@@ -218,7 +231,7 @@ Your feature (3): teach children to budget.
 | URS-902 | Children's data must be collected only with a parent's consent and kept to the minimum needed. | Must | Draft | **Suggestion.** Laws like GDPR (EU) and COPPA (US) have special rules for children. Check which apply to you. |
 | URS-903 | Data must be sent over encrypted connections and stored securely. | Must | Draft | Most hosting services do this by default. |
 | URS-904 | The app should let the user lock it with a PIN or fingerprint/face. | Could | Draft | **Suggestion.** Phones get shared with kids. |
-| URS-905 | The app must support the currency the group uses, and amounts must be stored exactly (no rounding errors). | Must | Draft | **Suggestion.** Open question: one currency per group, or several? |
+| URS-905 | The app must support the currency the group uses, and amounts must be stored exactly (no rounding errors). | Must | Changed | **Suggestion.** Changed 2026-12-09: the brother needs several currencies at once (rand, hryvnia, dollar), so "one currency per group" is replaced by the multi-currency rules in URS-15xx. |
 
 ### 4.10 Reports and overview (`URS-10xx`)
 
@@ -229,7 +242,7 @@ Your feature (3): teach children to budget.
 | URS-1003 | A user should see simple charts (e.g. spending by category this month). | Should | Draft | |
 | URS-1004 | A user must be able to edit or delete an expense they added. | Must | Draft | Open question: can admins edit other people's expenses? |
 | URS-1005 | A user should be able to record recurring expenses (rent, subscriptions). | Should | Draft | **Suggestion.** |
-| URS-1006 | A user should be able to record income, not only expenses. | Should | Draft | **Suggestion.** Needed anyway for allowance (URS-602). |
+| URS-1006 | A user must be able to record income, not only expenses. | Must | Changed | Was Should. Raised 2026-12-09: the brother lists income as a mandatory function (own income categories, accounts, currencies). Needed for allowance (URS-602) too. |
 
 ### 4.11 Business groups (`URS-11xx`)
 
@@ -292,6 +305,75 @@ Added 2026-12-09 (Vladimir's feature 3). Groups are for people you share a budge
 | URS-1311 | A debt could optionally be linked to an expense in the user's own group (e.g. the lunch they paid for). | Later | Draft | **Suggestion.** Avoids counting the lunch twice. Open question 18. |
 | URS-1312 | The app must clearly say that it does not send, hold or check money for debts. | Must | Draft | Same rule as URS-1223. |
 
+### 4.14 Accounts, transfers and balances (`URS-14xx`)
+
+Added 2026-12-09 from the brother's requirements (see [BROTHER-REQUIREMENTS.md](BROTHER-REQUIREMENTS.md)). An **account** is a place where money lives: a bank account, a cash wallet, a Payoneer balance. Today the URS says where money was *spent* (categories) but not *where it sits*. Accounts fix that.
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-1401 | A user must be able to create several accounts, each with a **name**, an optional **description** and a **currency** (e.g. "Privat" in UAH, "Capitec" in ZAR, "Payoneer" in USD, "Cash"). | Must | Draft | Brother: "accounts have names, description and currency". |
+| URS-1402 | Every income and every expense must be recorded against one account, and that account's balance must change accordingly. | Must | Draft | Open question 20: is the account optional in quick entry (URS-102)? Suggest: default to the last used account so it costs no extra taps. |
+| URS-1403 | When a user starts using the app, they must be able to enter the **starting balance** of each account. A starting balance must not count as income. | Must | Draft | Brother: "part of the setup at the start". Stored as a special opening entry, excluded from income reports. |
+| URS-1404 | A user must be able to **transfer** money from one account to another. A transfer is **not** an expense and **not** income, and must not appear in category totals or charts. | Must | Draft | Brother: "the same money, I just sent it to Dasha". Money-in and money-out are linked, so the total across accounts does not change. |
+| URS-1405 | A transfer may carry an optional **fee** ("commission"). The fee must automatically be recorded as an expense in a built-in category "Fees". | Should | Draft | Brother: Capitec charges for cash deposits and for bank-to-bank sends. Open question 21: who pays the fee, the sending or the receiving account? |
+| URS-1406 | A transfer between accounts in **different currencies** must let the user enter both the amount sent and the amount received (so the real rate is captured, not a guess). | Should | Draft | E.g. 1000 UAH out of Privat, 450 ZAR into Capitec. See URS-15xx. |
+| URS-1407 | A user must be able to **correct an account balance** ("reconcile") by entering what the real balance is. The app records only the difference, as an **adjustment**, which is **not** income or expense and does not appear in category totals. | Must | Draft | Brother: fix a forgotten entry or an app mistake without a fake income or expense. Adjustments are kept in a visible history (who, when, how much) so nothing is changed silently. |
+| URS-1408 | An account must be able to have **pockets** (savings folders), such as Tithe, Car, Savings inside the Capitec account. The user sees both the account total and what each pocket holds. | Should | Draft | Brother: savings folders inside an account. Open question 22: are pockets just labels on the same balance, or do they have their own balance and goals? |
+| URS-1409 | A user must be able to move money between the main part of an account and its pockets, and between pockets, as a transfer (URS-1404) without fee. | Should | Draft | |
+| URS-1410 | A user must be able to archive an account they no longer use. Its history stays, and it is hidden from entry screens. | Should | Draft | Deleting would break old reports. |
+| URS-1411 | A user must see the balance of every account and a total across all accounts, converted to the base currency (URS-1503). | Must | Draft | |
+| URS-1412 | Account balances should be visible according to permissions: a member sees only accounts they own or that were shared with them in the group. | Should | Draft | Links to URS-701, URS-901. Open question 23: personal accounts vs shared family accounts. |
+
+### 4.15 Currencies and exchange rates (`URS-15xx`)
+
+Brother: "at my parents' I spend in rand and in hryvnia; we need to get live exchange-rate data from somewhere." (He wrote "панд", which Vladimir confirmed means **rand, ZAR**.) This replaces the "one currency per group" shortcut mentioned under URS-905 and open question 6.
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-1501 | A user must be able to record income and expenses in any supported currency, not only the group's main one. By default the currency is that of the chosen account. | Must | Draft | Supersedes the "one currency per group" idea in URS-905 (Changed, see note there). |
+| URS-1502 | The app must support at least ZAR (South African rand), UAH (Ukrainian hryvnia) and USD (US dollar), and should support the other common world currencies. | Must | Draft | **Verify before building:** that the chosen free rate source (below) has ZAR and UAH. See KP-04. |
+| URS-1503 | Each user (or group) must choose a **base currency** in which totals and charts across accounts are shown. | Must | Draft | Open question 24. |
+| URS-1504 | The app must get exchange rates from a **free** source, refresh them automatically (at least daily) and store the last known rates so the app still works offline. | Must | Draft | See KP-04 and [FREE-STACK.md](FREE-STACK.md), section on exchange rates. |
+| URS-1505 | The date's rate must be saved with each foreign-currency entry, so old totals do not change when the rate changes tomorrow. | Must | Draft | Prevents history from silently shifting. |
+| URS-1506 | A user must be able to override the rate on one entry (e.g. the rate the bank really gave). | Should | Draft | Real bank rates differ from the market rate. |
+| URS-1507 | Amounts must be shown with the correct currency symbol and decimals for each currency. | Should | Draft | |
+| URS-1508 | The app must say that rates are indicative, not what a bank will give. | Should | Draft | |
+
+### 4.16 Tags and statistics (`URS-16xx`)
+
+Brother: tags inside categories (Car: car wash, fuel, service) and a donut chart where each category has the colour the user chose, plus a drill-down that shows tags inside a category and compares months ("I should buy fewer treats").
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-1601 | A user must be able to create **tags** inside a category (e.g. category Car: tags Car wash, Fuel, Service; category Groceries: Food, Treats, Alcohol). | Should | Draft | A tag belongs to one category. Open question 25: may an entry have several tags? Suggest: one tag per entry to keep quick entry fast. |
+| URS-1602 | Adding a tag to an entry must be optional and must not slow down quick entry (URS-102). | Must | Draft | Last or most used tags shown first, same idea as URS-103. |
+| URS-1603 | Tags should be renamable, hideable and mergeable without losing past entries. | Could | Draft | |
+| URS-1611 | The app must show a **donut chart** of spending by category for a chosen period. Each category uses the **colour chosen by the user** when creating it. | Should | Draft | Extends URS-1003 and URS-504. Colour must not be the only way to tell slices apart (add labels and values, for colour-blind users). |
+| URS-1612 | A user must be able to tap a category in the chart and see a breakdown **by tag** (amount and share). | Should | Draft | |
+| URS-1613 | A user must be able to **compare months** (or any two periods) for one category and its tags, to see what changed. | Should | Draft | Brother's "buy fewer treats" example. |
+| URS-1614 | Statistics must exclude transfers, opening balances and adjustments (URS-1403, URS-1404, URS-1407), but include transfer fees as expenses. | Must | Draft | Otherwise moving money would look like spending. |
+| URS-1615 | Statistics must be filterable by group, subgroup, member, account and currency, using the base currency (URS-1503) for totals. | Should | Draft | |
+| URS-1616 | A separate chart of income by category should be available. | Could | Draft | |
+
+### 4.17 Saved payment details (`URS-17xx`)
+
+Added 2026-12-09 from Vladimir's own idea: a user can save their **payment details** (where to send money to them) in their profile. Main use: when a child sends a money request (URS-1201), the parent can open the child's details next to the request and see how to pay, instead of asking "what's your account number again?".
+
+> **Privacy first.** This is the most sensitive data in the app. The rule is: store only what a person would write on an invoice or tell a friend, and **never** anything that lets someone take money out. Details and the full risk list are in Section 5.4 and [FREE-STACK.md](FREE-STACK.md).
+
+| ID | Requirement | Priority | Status | Notes |
+|---|---|---|---|---|
+| URS-1701 | A user must be able to save one or more **payment detail** entries in their profile, with a label (e.g. "Capitec savings"), the bank name, the account holder name, the account number or IBAN, and an optional branch/sort code, SWIFT code and a free-text reference ("use 'Pocket money' as reference"). | Should | Draft | All fields optional except the label. Different countries use different fields, so keep it flexible. |
+| URS-1702 | The app must **never** ask for or store: card numbers, expiry dates, CVV, PINs, online-banking logins or passwords, one-time codes or security answers. A warning must be shown on the form. | Must | Draft | Hard rule. If someone types a 16-digit card-like number, the app should refuse it. |
+| URS-1703 | Payment details must be **private by default**: only the owner sees them. The owner must choose, per entry, who may view them: nobody, specific members of a group, or all members of a specific group. | Must | Draft | "Visible only to those the owner allows." Protects URS-901. |
+| URS-1704 | When a member who is allowed to see someone's details opens a **money request** from that person, the details must be shown next to the request, with a one-tap **copy** button for each field. | Should | Draft | Vladimir's use case. The app still does not move money (URS-1223). |
+| URS-1705 | Children's payment details must follow the child rules: a parent/admin decides whether a child may save details at all (URS-902). | Should | Draft | |
+| URS-1706 | The owner must be able to edit or delete a saved entry at any time. Deleting removes it for everyone, immediately. | Must | Draft | |
+| URS-1707 | The app should record when someone has viewed or copied another person's payment details, and show that log to the owner. | Could | Draft | **Suggestion.** Helps trust. Adds storage, so keep it short (e.g. last 90 days). |
+| URS-1708 | Payment details should be **encrypted** in the database, not only protected by access rules. | Should | Draft | **Suggestion.** See Section 5.4 for how this can still be $0. Open question 28. |
+| URS-1709 | Payment details must be excluded from group exports unless the owner exports them, and must be erased with the account (URS-204). | Must | Draft | |
+| URS-1710 | Payment details must never appear in notifications (push messages go through third-party servers) or in logs. | Must | Draft | The notification only says "Open the request". |
+
 ---
 
 ## 5. Ideas and open questions
@@ -305,7 +387,7 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 3. **Privacy between spouses:** in a family group, does every adult see every expense by default, or can someone keep some expenses private?
 4. **Who can create categories and subgroups:** only admins, or every adult member?
 5. **Children:** from what age should a child have their own login? Is a child's account always inside a family group?
-6. **Currency:** one currency per group is simplest. Do you need several (e.g. travel)?
+6. ~~**Currency:**~~ Answered 2026-12-09 by the brother's message: several currencies are needed (rand, hryvnia, dollar). See URS-15xx and questions 24 and 26.
 7. **Removing members:** when someone leaves a group, do their past expenses stay in the group?
 8. **Business needs:** what does your brother's business actually want to track? Is it just expenses, or also income and invoices?
 9. **Public repo:** the GitHub repo is currently public. Are you happy for this to be an open-source project, or should it be private?
@@ -320,6 +402,30 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 18. **Debts vs. your own expenses:** when you pay for a friend's lunch, is that also an expense in your own group's books, a debt only, or your choice? (Prevents double counting in reports.)
 19. **Currency:** debts between friends may be in different currencies if their groups use different ones (URS-905). Is one currency per debt enough, chosen by whoever creates it?
 
+**Added 2026-12-09 from the brother's message** (full context in [BROTHER-REQUIREMENTS.md](BROTHER-REQUIREMENTS.md)). Questions 20 to 30 are about what he asked for; 31 to 40 are things nobody mentioned yet.
+
+20. **Account in quick entry:** must every entry have an account (URS-1402)? Suggestion: yes, but default to the last used one so quick entry stays at one extra tap at most.
+21. **Transfer fee:** who pays the fee on a transfer, the sending account, the receiving account, or the user's choice? Is it always in the sending account's currency?
+22. **Pockets:** are pockets only labels that split one balance (Capitec 5,000 = Tithe 500 + Car 1,500 + rest), or do they have their own goal and target amount? Can a pocket go negative?
+23. **Personal vs shared accounts:** are accounts private to one person, shared with the whole group, or either (like "my salary account" and "family cash")? Who sees whose balance?
+24. **Base currency:** one per user, one per group, or switchable on the screen? (URS-1503)
+25. **Tags:** one tag per entry or several ("Car: Fuel + Service")? One-tag keeps quick entry and statistics simple.
+26. **Exchange rates:** is a daily indicative market rate good enough (free), with the option to type the bank's real rate (URS-1506)? Do you need rates for a past date when you enter an old expense? See KP-04: this is where the free tier can limit us.
+27. **Income categories:** the same list as expense categories, or separate (URS-506 suggests one list with a type)? Can one category be used for both?
+28. **Payment details, encryption:** do you accept encryption in the app with a key the user holds (very safe, but a forgotten key means the details are lost), or only database access rules plus Supabase's default disk encryption (simpler, less safe)? See 5.4.
+29. **Payment details, default visibility:** private until the owner shares them (suggested), or visible to the admins of the group by default? Which fields do your countries need (South Africa: bank, account number, branch code; Ukraine: IBAN)?
+30. **Child allowance category:** is this a category the parent sees in their own list that links to the child's whole subgroup? Can the child see the parent's side? Does the child's allowance sit in a real account of the child?
+31. **Recurring transactions:** salary, rent and subscriptions repeat (URS-1005). Should the app create them automatically, or only remind you to confirm? Salary day is often not the 1st: should a "month" be able to start on another day?
+32. **Budgets and limits:** the brother only listed tracking. Should income and spending be compared to a plan per month (URS-406, URS-505)? Is this part of the first version?
+33. **Debts and accounts:** when you repay a friend (URS-1306), does the money leave one of your accounts as a transfer-like entry (not an expense), and does a loan you take in show as money in without being income?
+34. **Cash:** is "Cash" simply an account? Putting cash in the bank or drawing it out would then be a transfer with a possible fee, which fits the brother's Capitec example.
+35. **Export and backup:** should exports (URS-205) include accounts, transfers, tags and exchange rates? Which format (CSV is free and easy)?
+36. **Language:** the brother writes in Ukrainian, you in English. Should the app screens be available in both English and Ukrainian from the start (URS-004)?
+37. **Offline and two phones:** if the same account is edited offline on two phones, balances must still add up (URS-106). Is "last change wins" acceptable, with a visible history?
+38. **Deleting and editing:** can a transfer or an adjustment be edited or deleted later? (Both change balances, so the app would recompute.) Who may do it in a shared account?
+39. **Overdraft and credit cards:** may an account have a negative balance (credit card, loan)? Should there be an account type for that?
+40. **Splitting an entry:** one shop receipt with groceries and cleaning products in two categories (listed in 5.2). Is this needed in the first version?
+
 ### 5.2 Ideas not yet requirements
 
 - Split an expense between two subgroups or categories.
@@ -329,6 +435,11 @@ A parking place for things that are not decided yet. Add freely; tidy up later.
 - Shared shopping list connected to the Groceries category.
 - Smartwatch quick entry.
 - Web version for looking at reports on a bigger screen.
+- Savings goals with a target amount and progress for pockets (URS-1408).
+- Quick "pay back" button that turns a money request into a transfer between accounts.
+- Show payment details as a QR code (only where the bank supports it; some countries do, check the free option).
+- Rules that file entries automatically (e.g. text "PICK N PAY" always goes to Groceries).
+- Year overview and "where did my month go" summary.
 
 ### 5.3 Known problems
 
@@ -339,6 +450,35 @@ Problems we already know we will run into. Keep them visible so nobody is surpri
 | KP-01 | **No real home-screen widget.** A PWA can't draw a widget on the home or lock screen, so "add an expense without opening the app" can't be done exactly as imagined. | URS-101, URS-102 | Get as close as possible: (1) the app icon opens straight on the "Add expense" screen; (2) Android long-press shortcuts on the icon ("Add expense", "View group"); (3) on iPhone, a Shortcuts-app button on the home screen or the Action button that opens the add-expense page. Revisit real widgets only if money for app stores ever becomes available. |
 | KP-02 | **iPhone notifications are weaker.** Web push on iPhone needs iOS 16.4+, the app must be added to the home screen first, and delivery is less reliable than on Android. | URS-703, URS-801, URS-804, URS-805 | Also show an in-app activity feed so no notification is missed. |
 | KP-03 | **Free-tier limits.** The free database pauses after 7 days without activity and has size and traffic limits. | URS-005, URS-006 | Daily keep-alive job and weekly backup with GitHub Actions. Never add a credit card. Details in [FREE-STACK.md](FREE-STACK.md). |
+| KP-04 | **Free exchange-rate data has gaps and limits.** Free rate services differ in which currencies they cover (some European-bank based ones do not list UAH), how often they update (usually once a day) and whether they keep history. Some require a link back to them, and limits can change. | URS-1502, URS-1504, URS-1505, URS-1506 | Pick the source in the stack research (candidates: ExchangeRate-API's free "open" endpoint, Frankfurter; **check that ZAR and UAH are covered first**). Fetch once a day with a scheduled job, store the rates in our own database so users never call the rate service directly, keep the last known rate for offline use, and allow a manual rate override. Details in [FREE-STACK.md](FREE-STACK.md). |
+| KP-05 | **Saved payment details are sensitive and the free stack has no vault.** Encrypting them means key handling we must build ourselves, and a forgotten key can mean lost details. | URS-1701 to URS-1710 | Store only low-risk fields, never card data, keep private by default, use row-level security plus optional app-side encryption. See 5.4. |
+
+### 5.4 Saving payment details: security and privacy review
+
+What Vladimir asked: save bank/account details in the profile so that, for example, a parent who receives a money request can see how to pay the child. This is a good, small feature, but it is the most sensitive data in the app, so here is the honest picture.
+
+**What is safe to store (like a business card)**
+- Account holder name, bank name, account number or IBAN, branch/sort code, SWIFT/BIC, a payment reference. With these, other people can **send** money to you. They cannot take money out. Many people share them in chats already.
+- Still personal data: someone who knows your name and account number can learn where you bank, and may use it for scams (fake "payment failed" messages). So we limit who can see it.
+
+**What we must never store**
+- Card numbers, expiry dates and CVV codes (storing these also brings strict PCI-DSS rules); PINs; online-banking usernames or passwords; one-time codes; security questions. URS-1702 makes this a hard rule and the form should block card-like numbers.
+
+**Who can see it**
+- Private by default. The owner picks who may view each entry: specific members or a whole group (URS-1703). Admins do not automatically see it (open question 29). Friends (URS-13xx) see it only if the owner shares it with them. Never shown in notifications (URS-1710).
+
+**How it is protected, and what it costs ($0 check)**
+1. **Supabase row-level security (RLS):** the database itself refuses to give a row to anyone who is not the owner or on the owner's "allowed" list. Free, already in the stack ([FREE-STACK.md](FREE-STACK.md)). This is the main protection.
+2. **Transport encryption (HTTPS) and storage encryption at rest:** provided by the hosting services at no cost (URS-903).
+3. **Optional extra, app-side encryption (URS-1708):** the details are scrambled in the user's phone before they are saved, using the free Web Crypto feature built into browsers, so even the database owner cannot read them. Trade-off: the key must be shared with the people allowed to see the entry, which is complex, and if the owner loses the key the entry is lost. Free, but real work. Recommendation: **ship version one with RLS + HTTPS + hiding by default, and design the table so encryption can be added later.**
+4. **Audit log (URS-1707):** shows the owner who viewed or copied the entry. Free, small.
+5. **Backups:** the weekly backup (FREE-STACK.md) will contain these details. Keep the backup private and, if possible, exclude or encrypt this table.
+
+**Other risks to remember**
+- A shared or stolen phone: the PIN/biometric lock (URS-904) matters more once payment details are in the app. Consider moving URS-904 from Could to Should.
+- Children (URS-902, URS-1705): a parent should control whether a child can save details at all.
+- Law: bank details are personal data under privacy laws such as GDPR and South Africa's POPIA, so deletion on request (URS-204, URS-1709) is required.
+- Wrong or outdated details: show "last updated" on each entry, so a parent knows it is current.
 
 ---
 
@@ -349,3 +489,4 @@ Problems we already know we will run into. Keep them visible so nobody is surpri
 | 2026-12-08 | 0.1 | First draft from Vladimir's initial idea. | Claude |
 | 2026-12-08 | 0.2 | Zero-cost requirements (URS-005, URS-006). Decision: both Android and iPhone via PWA. Added Known problems (5.3). | Claude |
 | 2026-12-09 | 0.3 | Added three features from Vladimir: money request and expense request (URS-12xx, permissions URS-707/708, notifications URS-804), and friends and debt tracker (URS-13xx, URS-805). New glossary terms and open questions 11 to 19. | Claude |
+| 2026-12-09 | 0.4 | Added the brother's requirements (see BROTHER-REQUIREMENTS.md): accounts, transfers with fees, opening balances, adjustments, pockets (URS-14xx); multi-currency and exchange rates (URS-15xx); tags and statistics (URS-16xx); income categories, colours, special categories (URS-506 to URS-510); saved payment details (URS-17xx) with a security review (5.4). URS-905 and URS-1006 changed. New known problems KP-04 and KP-05, open questions 20 to 40. | Claude |
